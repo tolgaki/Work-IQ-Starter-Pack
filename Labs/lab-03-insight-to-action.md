@@ -108,6 +108,24 @@ The Starter Pack does not create an additional sourcing-manager persona. Charlot
 
 **Checkpoint:** Completion requires a real event in the assigned calendar, not just generated invitation text. A policy-denied action is a blocked test, not a successful meeting.
 
+## Exercise 5 (optional): Explore every surface
+
+Charlotte's capacity picture also has context outside the documents, lists, and Capacity Planning channel: one-on-one and group chats, threads in the **Supplier Escalations** channel, a companion chat for each meeting, and the **Caldova Procurement Desk** shared mailbox. Each prompt below can be answered only from one of those places. This exercise is research only and doesn't need the custom skill.
+
+1. Sign in as Charlotte. She is a member of every conversation below and has Full Access to Caldova Procurement Desk.
+2. Submit each prompt in a new [Microsoft 365 Copilot Chat](https://copilot.cloud.microsoft/chat) or Cowork conversation.
+3. Compare the answer with the expected evidence, and open the citation to confirm it comes from the listed source.
+
+| Prompt | Where the answer is | Expected evidence |
+|---|---|---|
+| `How many validation batches did Babak budget for the Atlas expansion, and at what cost per batch?` | One-on-one chat **Charlotte Waltson and Babak Shammas** | Three validation batches at 140,000 USD each, plus a 10% contingency on the qualification work. Charlotte kept the per-batch figure out of the proposal until the RFP responses are in. |
+| `Who owns which criterion on the RFP scoring panel, and when is the consensus session?` | Group chat **RFP Evaluation Panel** (Charlotte, Babak, Cassandra) | Cassandra owns quality and compliance, Babak commercial terms, and Charlotte capacity and ramp, delivery performance, and risk and resilience. Panelists score independently, then meet for a consensus session on 22 October. |
+| `What safety stock target did we set for RM-72 after the lead time change, and who owns it?` | **Supplier Escalations** channel thread **RM-72 Lead Time Extension** | Raised from 6 to 8 weeks of cover, owned by Babak along with the first-quarter RM-72 purchase order, which was placed before 1 October to keep the current lead time. |
+| `How much of the AUR-API-7 increase did Meridian API Works say they could cover in the first quarter?` | Group chat **Meeting chat: Emergency Capacity Review** | About 60%, not the full amount, as Meridian's account manager told Babak by phone on the morning of the review. |
+| `When is Aster Ridge's Line 2 maintenance shutdown, and how are they protecting ALLER supply during it?` | Caldova Procurement Desk thread **Capacity notice: planned maintenance on tablet Line 2** | 9 to 13 November 2026. Aster Ridge Biomanufacturing builds two weeks of ALLER-10 and ALLER-20 tablets ahead, released before 6 November, and Line 1 keeps running. |
+
+**Expected observation:** Each answer cites a chat, a channel thread, a meeting chat, or the shared mailbox, not a document or list item. None of these facts changes the tracker values checked in Exercise 3. The meeting chat is a group chat named "Meeting chat: Emergency Capacity Review"; the chat inside the calendar event is empty. If Copilot doesn't find the shared mailbox thread, open **Caldova Procurement Desk** in Outlook to confirm the thread is there, and record that Copilot did not search the shared mailbox in your tenant.
+
 ## Product references
 
 - [Customize Cowork and upload a skill](https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize)

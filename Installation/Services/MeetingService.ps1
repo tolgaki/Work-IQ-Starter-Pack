@@ -1,6 +1,9 @@
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
+# Meetings created on organizer calendars carry this category so they can be found again and removed.
+$script:ImportedEventCategory = "WorkIQStarterPack"
+
 function Get-DocxParagraphs {
     # The text of each paragraph in a .docx's word/document.xml.
     param(
@@ -52,11 +55,20 @@ function Read-MeetingTranscript {
 
 function Add-TeamMeetings {
     <#
-    Creates each of the site's backdated meetings on the team's group calendar
-    (POST /groups/{id}/events - delegated Group.ReadWrite.All), uploads its transcript Word document (.docx)
-    next to the site's documents, and returns one channel message per meeting that links to it.
-    Graph has no API to write a real Teams transcript, so the link is how the transcript is attached.
-    The messages are imported by Add-TeamsChatMessages (-ExtraMessages) in the chats' migration session.
+    Provisions each of the site's backdated meetings and returns the content that goes with them:
+    - Uploads the transcript Word document (.docx) next to the site's documents (Graph has no API to write a
+      real Teams transcript, so a link to the document is how the transcript is attached).
+    - With -UsePersonalCalendars, creates the meeting on the organizer's own calendar as a Teams meeting
+      (POST /users/{organizer}/events, application Calendars.ReadWrite) inviting the attendees and the team, so
+      it shows on the organizer's, the attendees' and the team's calendars. Otherwise (and for teams that
+      already have the meeting from an earlier version) it goes on the team's group calendar
+      (POST /groups/{id}/events, delegated Group.ReadWrite.All).
+    - With -UsePersonalCalendars, a meeting with a Chat gets a companion group chat ("Meeting chat: <title>").
+      Graph can't import messages into a real meeting chat, so the companion chat carries the backdated
+      before/during/after discussion and the transcript link.
+    Returns @{ ChannelPosts = one channel message per meeting linking the transcript; CompanionChats = group
+    chats for Add-TeamsChatMessages -ExtraChats }. The posts are imported by Add-TeamsChatMessages
+    (-ExtraMessages) in the chats' migration session.
     #>
     param(
         [Parameter(Mandatory = $true)]
@@ -68,14 +80,22 @@ function Add-TeamMeetings {
         $Settings,
         # The demo personas the transcript documents are written with.
         [Parameter(Mandatory = $true)]
-        $DemoUsers
+        $DemoUsers,
+        # Certificate (application) token headers - needed for -UsePersonalCalendars.
+        [hashtable]$MigrationHeaders,
+        [bool]$UsePersonalCalendars = $false
     )
 
+    $result = [PSCustomObject]@{ ChannelPosts = @(); CompanionChats = @() }
     if (-not $Site.Content -or -not $Site.Content.Meetings -or @($Site.Content.Meetings).Count -eq 0) {
-        return @()
+        return $result
+    }
+    if ($UsePersonalCalendars -and -not $MigrationHeaders) {
+        throw "Add-TeamMeetings -UsePersonalCalendars needs -MigrationHeaders."
     }
 
     $messages = @()
+    $companionChats = @()
 
     try {
         $team = Get-TeamByMailNickName -MailNickName $Site.URL
@@ -109,6 +129,8 @@ function Add-TeamMeetings {
             }
         }
 
+        $namePattern = if ($nameSwaps.Count -gt 0) { '\b(?:' + ((($nameSwaps.Keys | Sort-Object -Property Length -Descending) | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')\b' } else { $null }
+
         foreach ($meeting in $Site.Content.Meetings) {
             try {
                 $transcriptPath = [System.IO.Path]::GetFullPath((Join-Path -Path $PSScriptRoot -ChildPath "../../$($meeting.TranscriptPath)"))
@@ -138,14 +160,13 @@ function Add-TeamMeetings {
                 try {
                     Copy-Item -Path $transcriptPath -Destination $tempFile
                     if ($nameSwaps.Count -gt 0) {
-                        $pattern = '\b(?:' + ((($nameSwaps.Keys | Sort-Object -Property Length -Descending) | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')\b'
                         $zip = [System.IO.Compression.ZipFile]::Open($tempFile, [System.IO.Compression.ZipArchiveMode]::Update)
                         try {
                             $entry = $zip.GetEntry("word/document.xml")
                             $reader = New-Object System.IO.StreamReader($entry.Open())
                             try { $documentXml = $reader.ReadToEnd() } finally { $reader.Dispose() }
                             $entry.Delete()
-                            $documentXml = [regex]::Replace($documentXml, $pattern, { param($m) $nameSwaps[$m.Value] }.GetNewClosure())
+                            $documentXml = [regex]::Replace($documentXml, $namePattern, { param($m) $nameSwaps[$m.Value] }.GetNewClosure())
                             $newEntry = $zip.CreateEntry("word/document.xml")
                             $writer = New-Object System.IO.StreamWriter($newEntry.Open(), (New-Object System.Text.UTF8Encoding($false)))
                             try { $writer.Write($documentXml) } finally { $writer.Dispose() }
@@ -172,20 +193,91 @@ function Add-TeamMeetings {
                     $transcriptUrl = $fileUrl -replace ' ', '%20'
                 }
 
-                # 2. The meeting itself, on the team's calendar.
-                $attendees = @(foreach ($name in $transcript.Attendees) {
-                        if ($emailByName.ContainsKey($name)) {
-                            @{ emailAddress = @{ address = $emailByName[$name]; name = $nameMap[$name] }; type = "required" }
-                        }
+                # 2. The meeting itself.
+                $attendeeUsers = if (@($meeting.Attendees | Where-Object { $_ }).Count -gt 0) {
+                    @(foreach ($email in $meeting.Attendees) { $Settings.Users | Where-Object { $_.Email -eq $email } | Select-Object -First 1 })
+                }
+                else {
+                    @(foreach ($name in $transcript.Attendees) {
+                            if ($emailByName.ContainsKey($name)) { $Settings.Users | Where-Object { $_.Email -eq $emailByName[$name] } | Select-Object -First 1 }
+                        })
+                }
+                $attendeeUsers = @($attendeeUsers | Where-Object { $_ -and $_.Email -ne $meeting.Organizer })
+                $attendees = @(foreach ($user in $attendeeUsers) {
+                        @{ emailAddress = @{ address = $user.Email; name = "$($user.FirstName) $($user.LastName)" }; type = "required" }
                     })
                 $attendeeNames = @($transcript.Attendees | ForEach-Object { if ($nameMap.ContainsKey($_)) { $nameMap[$_] } else { $_ } })
                 $encode = { param($text) [System.Net.WebUtility]::HtmlEncode($text) }
                 $transcriptLink = "<a href=`"$transcriptUrl`">$(& $encode $meeting.Title) - transcript</a>"
 
+                $organizerUser = $Settings.Users | Where-Object { $_.Email -eq $meeting.Organizer } | Select-Object -First 1
+                if (-not $organizerUser) {
+                    throw "The organizer '$($meeting.Organizer)' is not in the provisioned users list."
+                }
+                $organizerName = "$($organizerUser.FirstName) $($organizerUser.LastName)"
+
                 $escapedSubject = $meeting.Title.Replace("'", "''")
                 $existing = (Invoke-GraphRestMethod -Uri "$graphBaseUrl/groups/$groupId/events?`$filter=subject eq '$escapedSubject'&`$select=id,subject" -Headers $headers -Method Get).value | Select-Object -First 1
 
-                if ($existing) {
+                # 2a. The companion chat (created first so the invitation can link to it).
+                $companionChat = $null
+                if ($UsePersonalCalendars -and $meeting.Chat) {
+                    $people = @(@($organizerUser) + $attendeeUsers)
+                    $peopleNames = @($people | ForEach-Object { "$($_.FirstName) $($_.LastName)" } | Select-Object -Unique)
+                    if ($peopleNames.Count -lt 3) {
+                        Write-InstallLogAction -Message "Meeting '$($meeting.Title)' has fewer than 3 people - no companion group chat." -Level Warning
+                    }
+                    else {
+                        try {
+                            $identityCache = @{}
+                            $identities = @($peopleNames | ForEach-Object { Resolve-TeamsChatSender -SenderName $_ -Settings $Settings -SenderCache $identityCache })
+                            $chatTitle = "Meeting chat: $($meeting.Title)"
+                            $companionChat = Get-OrCreateWorkIQChat -Type Group -Members $identities -Scope $Site.URL -Title $chatTitle -MigrationHeaders $MigrationHeaders
+                            $companionChats += [PSCustomObject]@{
+                                Title         = $chatTitle
+                                Type          = "Group"
+                                Members       = $peopleNames
+                                Messages      = @($meeting.Chat.Messages)
+                                ExtraMessages = @([PSCustomObject]@{
+                                        Timestamp = $end.AddMinutes(3)
+                                        Sender    = $organizerName
+                                        Html      = "<p>Transcript from today's meeting: $transcriptLink</p>"
+                                        ChatTitle = $chatTitle
+                                        Members   = $peopleNames
+                                    })
+                            }
+                        }
+                        catch {
+                            Write-InstallLogAction -Message "Could not create the companion chat for '$($meeting.Title)': $($_.Exception.Message) $($_.ErrorDetails.Message)" -Level Error
+                        }
+                    }
+                }
+
+                $agendaHtml = ""
+                if ($meeting.Agenda) {
+                    $agendaPath = [System.IO.Path]::GetFullPath((Join-Path -Path $PSScriptRoot -ChildPath "../../$($meeting.Agenda)"))
+                    $agendaText = Get-Content -LiteralPath $agendaPath -Raw
+                    if ($nameSwaps.Count -gt 0) {
+                        $agendaText = [regex]::Replace($agendaText, $namePattern, { param($m) $nameSwaps[$m.Value] }.GetNewClosure())
+                    }
+                    $agendaHtml = ConvertTo-MeetingAgendaHtml -Markdown $agendaText
+                }
+                $chatHtml = if ($companionChat -and $companionChat.WebUrl) { "<p>Meeting chat: <a href=`"$($companionChat.WebUrl)`">$(& $encode "Meeting chat: $($meeting.Title)")</a></p>" } else { "" }
+                $eventContent = "$agendaHtml<p>Attendees: $(& $encode ($attendeeNames -join ', '))</p><p>Transcript: $transcriptLink</p>$chatHtml"
+
+                if ($UsePersonalCalendars) {
+                    # Invite the team too, so the meeting also shows on the team calendar - unless an earlier version
+                    # of the installer already put it there.
+                    $teamAttendee = $null
+                    if (-not $existing) {
+                        $groupMail = (Invoke-GraphRestMethod -Uri "$graphBaseUrl/groups/$($groupId)?`$select=mail,displayName" -Headers $headers -Method Get)
+                        if ($groupMail.mail) { $teamAttendee = @{ emailAddress = @{ address = $groupMail.mail; name = $groupMail.displayName }; type = "optional" } }
+                    }
+                    $calendarEvent = Get-OrCreateOrganizerMeeting -Key "$($Site.URL)|$($meeting.Title)" -Organizer $meeting.Organizer `
+                        -Subject $meeting.Title -BodyHtml $eventContent -Start $start -End $end `
+                        -Attendees (@($attendees) + @($teamAttendee | Where-Object { $_ })) -MigrationHeaders $MigrationHeaders
+                }
+                elseif ($existing) {
                     Write-InstallLogAction -Message "Meeting '$($meeting.Title)' already exists on the '$($Site.URL)' calendar - skipping creation."
                     $calendarEvent = Invoke-GraphRestMethod -Uri "$graphBaseUrl/groups/$groupId/events/$($existing.id)?`$select=id,onlineMeeting,onlineMeetingUrl" -Headers $headers -Method Get
                 }
@@ -194,7 +286,7 @@ function Add-TeamMeetings {
                         subject                = $meeting.Title
                         body                   = @{
                             contentType = "html"
-                            content     = "<p>Attendees: $(& $encode ($attendeeNames -join ', '))</p><p>Transcript: $transcriptLink</p>"
+                            content     = $eventContent
                         }
                         start                  = @{ dateTime = $start.ToString("yyyy-MM-ddTHH:mm:ss"); timeZone = "UTC" }
                         end                    = @{ dateTime = $end.ToString("yyyy-MM-ddTHH:mm:ss"); timeZone = "UTC" }
@@ -216,17 +308,13 @@ function Add-TeamMeetings {
                 }
 
                 # 3. The channel message that links the transcript, sent as the organizer just after the meeting ends.
-                $organizerUser = $Settings.Users | Where-Object { $_.Email -eq $meeting.Organizer } | Select-Object -First 1
-                if (-not $organizerUser) {
-                    throw "The organizer '$($meeting.Organizer)' is not in the provisioned users list."
-                }
                 $joinHtml = if ($joinUrl) { "<p><a href=`"$joinUrl`">Join link</a></p>" } else { "" }
                 $html = "<p><b>Meeting: $(& $encode $meeting.Title)</b> - $dateText, $($start.ToString('h:mm tt')) UTC</p>" +
                 "<p>Attendees: $(& $encode ($attendeeNames -join ', '))</p>$joinHtml<p>Transcript: $transcriptLink</p>"
 
                 $messages += [PSCustomObject]@{
                     Timestamp = $end.AddMinutes(2)
-                    Sender    = "$($organizerUser.FirstName) $($organizerUser.LastName)"
+                    Sender    = $organizerName
                     Message   = "Meeting: $($meeting.Title)"
                     Html      = $html
                     ChatTitle = "Meeting: $($meeting.Title)"
@@ -242,5 +330,83 @@ function Add-TeamMeetings {
         Write-InstallLogAction -Message "Failed to provision meetings for site '$($Site.URL)': $($_.Exception.Message)" -Level Error
     }
 
-    return $messages
+    $result.ChannelPosts = @($messages)
+    $result.CompanionChats = @($companionChats)
+    return $result
+}
+
+function ConvertTo-MeetingAgendaHtml {
+    # Minimal Markdown (headings, **bold**, numbered/bulleted lines, paragraphs) -> HTML for an invitation body.
+    param([Parameter(Mandatory = $true)][string]$Markdown)
+
+    $html = foreach ($line in ($Markdown -split '\r?\n')) {
+        $text = $line.Trim()
+        if (-not $text -or $text -eq '---') { continue }
+        $encoded = [System.Net.WebUtility]::HtmlEncode(($text -replace '^#+\s*', '' -replace '^(\d+\.|[-*])\s+', ''))
+        $encoded = $encoded -replace '\*\*(.+?)\*\*', '<b>$1</b>'
+        if ($text -match '^#+\s') { "<p><b>$encoded</b></p>" }
+        elseif ($text -match '^(\d+\.|[-*])\s') { "<p>&bull; $encoded</p>" }
+        else { "<p>$encoded</p>" }
+    }
+    return ($html -join '')
+}
+
+function Get-OrCreateOrganizerMeeting {
+    <#
+    Creates a backdated Teams meeting on the organizer's calendar with the app token (Calendars.ReadWrite).
+    The event id is recorded in the personal content state so re-runs reuse it and cleanup can delete it.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Key,
+        [Parameter(Mandatory = $true)][string]$Organizer,
+        [Parameter(Mandatory = $true)][string]$Subject,
+        [Parameter(Mandatory = $true)][string]$BodyHtml,
+        [Parameter(Mandatory = $true)][datetime]$Start,
+        [Parameter(Mandatory = $true)][datetime]$End,
+        $Attendees = @(),
+        [Parameter(Mandatory = $true)][hashtable]$MigrationHeaders
+    )
+
+    $select = "`$select=id,subject,categories,onlineMeeting,onlineMeetingUrl"
+    $entry = Get-PersonalContentStateEntry -Section Events -Key $Key
+    if ($entry -and $entry.EventId -and $entry.Organizer -eq $Organizer) {
+        try {
+            $found = Invoke-GraphRestMethod -Uri "$graphBaseUrl/users/$Organizer/events/$($entry.EventId)?$select" -Headers $MigrationHeaders -Method Get
+            Write-InstallLogAction -Message "Meeting '$Subject' already exists on $Organizer's calendar - skipping creation."
+            return $found
+        }
+        catch {
+            if ([int]$_.Exception.Response.StatusCode -ne 404) { throw }
+        }
+    }
+
+    # No record (e.g. the state file was deleted): look for one the installer created earlier.
+    $escapedSubject = $Subject.Replace("'", "''")
+    $candidates = (Invoke-GraphRestMethod -Uri "$graphBaseUrl/users/$Organizer/events?`$filter=subject eq '$escapedSubject'&$select" -Headers $MigrationHeaders -Method Get).value
+    $found = @($candidates | Where-Object { $script:ImportedEventCategory -in @($_.categories) }) | Select-Object -First 1
+
+    if (-not $found) {
+        $eventBody = @{
+            subject               = $Subject
+            body                  = @{ contentType = "html"; content = $BodyHtml }
+            start                 = @{ dateTime = $Start.ToString("yyyy-MM-ddTHH:mm:ss"); timeZone = "UTC" }
+            end                   = @{ dateTime = $End.ToString("yyyy-MM-ddTHH:mm:ss"); timeZone = "UTC" }
+            attendees             = @($Attendees)
+            isOnlineMeeting       = $true
+            onlineMeetingProvider = "teamsForBusiness"
+            categories            = @($script:ImportedEventCategory)
+            responseRequested     = $false
+            allowNewTimeProposals = $false
+            isReminderOn          = $false
+            transactionId         = "workiqstarterpack-$([Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes("$Organizer|$Key"))).Substring(0, 32).ToLowerInvariant())"
+        } | ConvertTo-Json -Depth 8
+
+        $found = Invoke-GraphRestMethod -Uri "$graphBaseUrl/users/$Organizer/events" -Headers $MigrationHeaders -Method Post `
+            -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($eventBody))
+        if (-not $found.id) { throw "Graph returned no event id when creating the meeting." }
+        Write-InstallLogAction -Message "Created meeting '$Subject' ($($Start.ToString('yyyy-MM-dd HH:mm')) UTC) on $Organizer's calendar."
+    }
+
+    Set-PersonalContentStateEntry -Section Events -Key $Key -Value ([PSCustomObject]@{ Organizer = $Organizer; EventId = $found.id; Subject = $Subject })
+    return $found
 }

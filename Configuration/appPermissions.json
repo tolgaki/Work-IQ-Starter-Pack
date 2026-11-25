@@ -145,5 +145,26 @@
         "PermissionId":  "572fea84-0151-49b2-9301-11cb16974376",
         "PermissionName":  "Policy.Read.All",
         "PermissionType":  "Scope"
+    },
+    {
+        "ResourceId":  "00000003-0000-0000-c000-000000000000",
+        "ResourceName":  "Microsoft Graph",
+        "PermissionId":  "d9c48af6-9ad9-47ad-82c3-63757137b9af",
+        "PermissionName":  "Chat.Create",
+        "PermissionType":  "Role"
+    },
+    {
+        "ResourceId":  "00000003-0000-0000-c000-000000000000",
+        "ResourceName":  "Microsoft Graph",
+        "PermissionId":  "ef54d2bf-783f-4e0f-bca1-3210c0444d99",
+        "PermissionName":  "Calendars.ReadWrite",
+        "PermissionType":  "Role"
+    },
+    {
+        "ResourceId":  "00000003-0000-0000-c000-000000000000",
+        "ResourceName":  "Microsoft Graph",
+        "PermissionId":  "9c7abde0-eacd-4319-bf9e-35994b1a1717",
+        "PermissionName":  "Chat.ManageDeletion.All",
+        "PermissionType":  "Role"
     }
 ]

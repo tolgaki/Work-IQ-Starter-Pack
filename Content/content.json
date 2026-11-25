@@ -20,6 +20,10 @@
                 {
                     "Title": "Launch Readiness",
                     "Description": "Channel for launch readiness discussions and updates"
+                },
+                {
+                    "Title": "Regulatory",
+                    "Description": "Regulatory submissions, labeling, and post-launch compliance updates for the ALLER launch"
                 }
             ],
             "Content": {
@@ -104,7 +108,59 @@
                         "StartTime": "11:00:08",
                         "DurationMinutes": 6,
                         "Organizer": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Launch Readiness Review.docx"
+                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Launch Readiness Review.docx",
+                        "Attendees": [
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo1/Meeting_Agendas/Launch Readiness Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo1/Meeting_Chats/Launch Readiness Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -15,
+                                    "Time": "10:20:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Short one today, just a status pass before I finalize the Product Launch Readiness Assessment. The draft is on the team site if you want a look first."
+                                },
+                                {
+                                    "Offset": -15,
+                                    "Time": "10:44:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "I'll be there. Forecast won't be final yet, I'm still waiting on David's account interest numbers."
+                                },
+                                {
+                                    "Offset": -15,
+                                    "Time": "10:57:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Joining now. I'll cover market access and collateral."
+                                },
+                                {
+                                    "Offset": -15,
+                                    "Time": "11:03:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "For reference, the Meridian committee window in the Commercialisation Timeline is the week of October 12."
+                                },
+                                {
+                                    "Offset": -15,
+                                    "Time": "11:10:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Thanks both. Actions: Babak locks forecast and pricing for the checkpoint deck, Serena confirms collateral sign-off with Cassandra. Please send any comments on the readiness assessment draft by noon on Monday, September 21, and I'll circulate the final before the checkpoint."
+                                },
+                                {
+                                    "Offset": -15,
+                                    "Time": "11:14:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Noted, noon Monday."
+                                },
+                                {
+                                    "Offset": -14,
+                                    "Time": "08:30:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Collateral compliance review with Cassandra is underway. I'll have comments on the draft to you well before Monday."
+                                }
+                            ]
+                        }
                     },
                     {
                         "Title": "Regulatory Strategy Review",
@@ -112,7 +168,59 @@
                         "StartTime": "09:00:12",
                         "DurationMinutes": 8,
                         "Organizer": "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Regulatory Strategy Review.docx"
+                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Regulatory Strategy Review.docx",
+                        "Attendees": [
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo1/Meeting_Agendas/Regulatory Strategy Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo1/Meeting_Chats/Regulatory Strategy Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -84,
+                                    "Time": "08:15:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Sorry for the short notice. The regulatory authority's preliminary comments on the ALLER submission arrived this morning and I want us aligned before end of day. Call at 9."
+                                },
+                                {
+                                    "Offset": -84,
+                                    "Time": "08:22:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Headline so you're not walking in cold: it's a four-page letter with three comments. Comments 1 and 3 are editorial and I'll handle them directly. Comment 2, on the ALLER-20 dosing claim, is the only material one."
+                                },
+                                {
+                                    "Offset": -84,
+                                    "Time": "08:41:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Thanks for the heads up. I'll bring the HelioPack print schedule."
+                                },
+                                {
+                                    "Offset": -84,
+                                    "Time": "08:53:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "I've got our Signal Ridge contact on standby in case we need them after the call."
+                                },
+                                {
+                                    "Offset": -84,
+                                    "Time": "09:04:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Signal Ridge just confirmed by message they can turn revised copy around today."
+                                },
+                                {
+                                    "Offset": -84,
+                                    "Time": "09:15:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Actions: Babak and Signal Ridge send revised dosing language; I log the item as high priority on the Product Risk Register with Signal Ridge responsible and Babak as internal owner; Charlotte gives HelioPack notice of a pending label revision."
+                                },
+                                {
+                                    "Offset": -84,
+                                    "Time": "09:31:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "HelioPack informed. Their print run stays as planned for September."
+                                }
+                            ]
+                        }
                     },
                     {
                         "Title": "Market Access Planning",
@@ -120,7 +228,59 @@
                         "StartTime": "10:00:05",
                         "DurationMinutes": 6,
                         "Organizer": "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Market Access Planning.docx"
+                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Market Access Planning.docx",
+                        "Attendees": [
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo1/Meeting_Agendas/Market Access Planning.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo1/Meeting_Chats/Market Access Planning.md",
+                            "Messages": [
+                                {
+                                    "Offset": -60,
+                                    "Time": "09:15:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Pre-read for 10:00 is the draft Market Access Strategy on the team site, plus my email from this morning on the payer question."
+                                },
+                                {
+                                    "Offset": -60,
+                                    "Time": "09:22:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Topline from the market research so you have it in front of you: we completed 42 payer and provider interviews, and 27 of the 42 named price as their first formulary objection, ahead of dosing schedule."
+                                },
+                                {
+                                    "Offset": -60,
+                                    "Time": "09:41:00",
+                                    "Sender": "David Power",
+                                    "Message": "That's a stronger signal than I expected. Bringing the field view on Meridian."
+                                },
+                                {
+                                    "Offset": -60,
+                                    "Time": "09:56:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "On now. I'll cover supply for a combined-dose order."
+                                },
+                                {
+                                    "Offset": -60,
+                                    "Time": "10:03:00",
+                                    "Sender": "David Power",
+                                    "Message": "Meridian asked about the step-therapy pathway again on Thursday, so that supports showing both doses."
+                                },
+                                {
+                                    "Offset": -60,
+                                    "Time": "10:12:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Thanks both. Actions: I'll build the Market Access Strategy around the combined-dose approach; David confirms Meridian's committee date; Charlotte keeps the supply commitments in the timeline aligned. We reconvene once pricing is final."
+                                },
+                                {
+                                    "Offset": -58,
+                                    "Time": "09:20:00",
+                                    "Sender": "David Power",
+                                    "Message": "Still waiting on Meridian for the exact committee date. I'll send it as soon as I have it."
+                                }
+                            ]
+                        }
                     },
                     {
                         "Title": "Cross-Functional Launch Alignment",
@@ -128,7 +288,61 @@
                         "StartTime": "13:00:10",
                         "DurationMinutes": 7,
                         "Organizer": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Cross-Functional Launch Alignment.docx"
+                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Cross-Functional Launch Alignment.docx",
+                        "Attendees": [
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com",
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo1/Meeting_Agendas/Cross-Functional Launch Alignment.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo1/Meeting_Chats/Cross-Functional Launch Alignment.md",
+                            "Messages": [
+                                {
+                                    "Offset": -28,
+                                    "Time": "12:20:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Reminder: cross-functional alignment at 1:00. We'll go function by function, about a minute each. Pre-read is the steering committee notes and the current risk register."
+                                },
+                                {
+                                    "Offset": -28,
+                                    "Time": "12:45:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "I'll keep market access short. Nothing has changed on the Meridian timing since the steering committee notes."
+                                },
+                                {
+                                    "Offset": -28,
+                                    "Time": "12:52:00",
+                                    "Sender": "David Power",
+                                    "Message": "Coming from a customer call, may be a couple of minutes late. I'm last on the agenda anyway."
+                                },
+                                {
+                                    "Offset": -28,
+                                    "Time": "13:05:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Cost view on Valence: we have room in the Commercialisation Timeline buffer for one repeat run without any forecast change."
+                                },
+                                {
+                                    "Offset": -28,
+                                    "Time": "13:20:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Thanks all. Actions: Babak finalizes the forecast and pricing package by mid-September; Cassandra reflects the Valence qualification on the risk register; Serena and David keep Meridian and field training on track."
+                                },
+                                {
+                                    "Offset": -28,
+                                    "Time": "13:34:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Valence qualification is now on the Product Risk Register as RR-017, so we have a single place to track it until the run closes."
+                                },
+                                {
+                                    "Offset": -27,
+                                    "Time": "09:10:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "RR-017 updated with today's status from Valence. Still in progress."
+                                }
+                            ]
+                        }
                     },
                     {
                         "Title": "Executive Launch Checkpoint",
@@ -136,7 +350,61 @@
                         "StartTime": "15:00:10",
                         "DurationMinutes": 7,
                         "Organizer": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Executive Launch Checkpoint.docx"
+                        "TranscriptPath": "Content/Documents/Demo1/Meeting_Transcripts/Executive Launch Checkpoint.docx",
+                        "Attendees": [
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com",
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo1/Meeting_Agendas/Executive Launch Checkpoint.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo1/Meeting_Chats/Executive Launch Checkpoint.md",
+                            "Messages": [
+                                {
+                                    "Offset": -1,
+                                    "Time": "14:15:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Checkpoint at 3:00. Final Product Launch Readiness Assessment is the main pre-read, then Babak's forecast pages and Cassandra's Regulatory Submission Briefing."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "14:40:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Readiness Assessment is updated with the Valence result and the forecast figures, so everything in the deck matches."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "14:56:00",
+                                    "Sender": "David Power",
+                                    "Message": "Joining from the field office. Training numbers are current as of this morning."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "15:04:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Forecast pages are on the team site if anyone wants to follow along."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "15:15:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Confirmed: ALLER launches November 3. I'll circulate the final Product Launch Readiness Assessment as the record of the decision."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "15:22:00",
+                                    "Sender": "David Power",
+                                    "Message": "I'll run the field launch kickoff call on Monday, October 5 at 8:00 so every rep hears the confirmed date and the final collateral together."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "17:35:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Meridian dossier goes to David first thing tomorrow as planned. Thanks everyone for a clean checkpoint."
+                                }
+                            ]
+                        }
                     }
                 ],
                 "EmailThreads": [
@@ -179,6 +447,22 @@
                         "CreatedBy": "david.power@<TENANTPREFIX>.onmicrosoft.com",
                         "ModifiedOffset": -19,
                         "ModifiedBy": "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "Field Kit Print and Delivery Schedule",
+                        "Path": "Content/Documents/Demo1/Shared_Mailbox_Threads/launch-office/Field Kit Print and Delivery Schedule.md",
+                        "CreatedOffset": -9,
+                        "CreatedBy": "launch-office@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -1,
+                        "ModifiedBy": "launch-office@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "Medical Information Line Go-Live",
+                        "Path": "Content/Documents/Demo1/Shared_Mailbox_Threads/launch-office/Medical Information Line Go-Live.md",
+                        "CreatedOffset": -7,
+                        "CreatedBy": "launch-office@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -5,
+                        "ModifiedBy": "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com"
                     }
                 ],
                 "Chats": [
@@ -478,6 +762,400 @@
                                 "Message": "Looking forward to it. Great work getting us here."
                             }
                         ]
+                    },
+                    {
+                        "Title": "Payer Collateral Compliance Check",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo1/Chats_OneOnOne/Payer Collateral Compliance Check.md",
+                        "Members": [
+                            "Serena Ribeiro",
+                            "Cassandra Dunn"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -14,
+                                "Time": "09:05:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Morning Cassandra. Collateral is in final review now that the dosing language is locked. Could you take a compliance pass on the payer deck before it goes to David's team? I want to be sure every claim lines up with the final package insert."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "09:12:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Happy to. Send me the latest version and I'll read it against the approved insert today. Anything you're unsure about?"
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "09:15:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Slide 7 is the one I keep going back and forth on. It says ALLER-20 means fewer injections per season than the current standard of care. Market research loves it but I'm not sure we can say it."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "15:40:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "You can't, at least not as written. Fewer injections isn't in the approved insert and it's exactly the kind of comparative claim the regulatory authority scoped back in July. Please replace it with the dosing schedule wording from section 3 of the insert. Everything else reads fine."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "15:52:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Understood, I'll swap it for the insert wording. Honestly glad you caught it before the field saw it."
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "10:30:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Revised deck is in your inbox with slide 7 changed. Do you need anything else before you can sign off?"
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "10:41:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Only the written acceptance from the regulatory authority. Babak expects it from Signal Ridge any day now. I'll issue the approval the same afternoon it lands."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "16:05:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Written confirmation is in, so you're cleared. The payer deck is approved under compliance reference MLR-ALL-0412. Please quote that reference on the cover of anything printed from it."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "16:09:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Perfect, thank you. I'll put MLR-ALL-0412 on the cover and let David know the deck is good to share."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Meridian Formulary Prep",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo1/Chats_OneOnOne/Meridian Formulary Prep.md",
+                        "Members": [
+                            "Serena Ribeiro",
+                            "David Power"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -19,
+                                "Time": "10:35:00",
+                                "Sender": "David Power",
+                                "Message": "Thanks for the straight answer on the launch date. I won't pretend I wasn't hoping for a different outcome, but the Meridian timing argument is a fair one."
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "10:42:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "I know it's frustrating with that much account interest. If Meridian lands well in October, the first quarter makes up for the three weeks. What do you need from me to make that happen?"
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "10:50:00",
+                                "Sender": "David Power",
+                                "Message": "The dossier. I spoke to Meridian's pharmacy team this morning. Their committee meets Wednesday, October 14, and they want the full submission dossier no later than Friday, October 2, so reviewers have it a week and a half ahead."
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "10:53:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "October 2 is tighter than I assumed. I'd planned around end of the first week of October."
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "10:58:00",
+                                "Sender": "David Power",
+                                "Message": "Same. They also asked for a short pre-read walkthrough with their clinical pharmacists. I've pencilled in Tuesday, October 6 for that, with you presenting the market research findings."
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "11:04:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "I can do that. I'll build the dossier from the Market Access Strategy and aim to have it with you by September 30, which leaves us two days of slack before their deadline."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "17:15:00",
+                                "Sender": "David Power",
+                                "Message": "Checking in on the Meridian dossier. Still on for the 30th?"
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "17:22:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Yes. Waiting only on Babak's final forecast pages, which he's dropping in after the checkpoint. You'll have it on the 30th."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Forecast Downside Scenario",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo1/Chats_OneOnOne/Forecast Downside Scenario.md",
+                        "Members": [
+                            "Serena Ribeiro",
+                            "Babak Shammas"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -16,
+                                "Time": "16:20:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Quick one before tomorrow's readiness review. If Meridian's committee pushes ALLER to a later meeting, how confident are you the other two priority accounts still decide in the fourth quarter?"
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "16:31:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Reasonably confident on one, less so on the other. In our interviews the second regional plan told us they usually wait to see what Meridian does. I'd treat them as following Meridian rather than independent."
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "16:36:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "That's what I suspected. With that linkage, a Meridian slip moves about 18% of first-quarter ALLER volume into the second quarter. Full-year barely changes, it's timing only."
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "16:40:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "18% feels right to me. Are you putting that number in the checkpoint deck?"
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "16:44:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "No. The Product Forecasting Report keeps the sensitivity qualitative and I don't want a downside number circulating before Meridian has even met. I'll keep it as backup if Charlotte asks in the room."
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "16:47:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Makes sense. Keep it between us and Charlotte for now. I'll avoid quoting it in the Readiness Assessment."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "ALLER Pricing and Forecast Sync",
+                        "Type": "Group",
+                        "Path": "Content/Documents/Demo1/Chats_Group/ALLER Pricing and Forecast Sync.md",
+                        "Members": [
+                            "Serena Ribeiro",
+                            "Babak Shammas",
+                            "David Power"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -14,
+                                "Time": "08:45:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Morning both. I owe Charlotte a final pricing and forecast package for the checkpoint deck. @David Power, I need this week's account interest numbers before I can lock the upper-end first-quarter assumption."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "09:02:00",
+                                "Sender": "David Power",
+                                "Message": "As of this morning, nine accounts have asked the field about ALLER availability. Three of those are our top accounts, Meridian included. The other six are mid-sized integrated delivery networks."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "09:06:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "That tracks with what we heard in research. The mid-sized networks were the most price-sensitive group, so parity on ALLER-20 is doing a lot of work for us there."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "09:11:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Helpful. I'll use nine interested accounts as the basis for the upper end of the range, and only the three top accounts for the base case."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "09:14:00",
+                                "Sender": "David Power",
+                                "Message": "Should I keep updating the count? It's still moving."
+                            },
+                            {
+                                "Offset": -14,
+                                "Time": "09:18:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Please don't. I'm freezing the input at nine as of today so the deck and the report tell the same story. Anything new after today goes in the post-launch refresh."
+                            },
+                            {
+                                "Offset": -8,
+                                "Time": "09:30:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Package is final and with Charlotte. Parity on ALLER-20, modest premium on ALLER-10, upper end built on the nine accounts."
+                            },
+                            {
+                                "Offset": -8,
+                                "Time": "09:34:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Thanks @Babak Shammas. I'll reference the same nine in the Readiness Assessment so the numbers match."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Launch Supply and Compliance Huddle",
+                        "Type": "Group",
+                        "Path": "Content/Documents/Demo1/Chats_Group/Launch Supply and Compliance Huddle.md",
+                        "Members": [
+                            "Serena Ribeiro",
+                            "Charlotte Waltson",
+                            "Cassandra Dunn"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -6,
+                                "Time": "16:10:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Valence Cold Chain just sent the commercial shipment qualification results. All 12 shipping lanes held 2 to 8 degrees for the full run. Report reference is VCC-QR-2291."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:14:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Good news. Any deviations at all, even ones that were resolved? I need to record them on the risk register before I close the item."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:21:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "One. The 72-hour northern lane ran close to the upper limit on day three, so Valence switched that lane to a revised pack-out with two extra phase-change panels. The repeat run on that lane passed comfortably."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:25:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Then I'll close it as resolved with the revised pack-out noted. @Charlotte Waltson, please make sure the revised pack-out is written into the commercial shipping spec, not just the qualification report."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:28:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Already asked Valence to update the spec. They've confirmed it by Monday."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:33:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Great. How would you both like me to describe this in the Readiness Assessment? I don't want to make it sound like a risk."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:38:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Say the qualification completed with all lanes passing, and leave the pack-out detail to the risk register. It's resolved, not open."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:40:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Will do. Moving it from in progress to complete."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Written Acceptance of ALLER-20 Dosing Language",
+                        "Type": "Channel",
+                        "Channel": "Regulatory",
+                        "Path": "Content/Documents/Demo1/Channel_Threads/Regulatory/Written Acceptance of ALLER-20 Dosing Language.md",
+                        "Members": [
+                            "Cassandra Dunn",
+                            "Babak Shammas",
+                            "Serena Ribeiro",
+                            "Charlotte Waltson"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -11,
+                                "Time": "11:30:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "For the record: the regulatory authority's written acceptance of the revised ALLER-20 dosing claim language arrived via Signal Ridge this morning. The signed letter is filed in the regulatory archive under CAL-REG-ALLER-2026-031. This closes the last open regulatory item ahead of the Executive Launch Checkpoint."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "11:36:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Thanks Cassandra. Signal Ridge confirmed there are no conditions attached to the acceptance, so nothing further for us to track on their side."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "11:42:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Great to see it in writing. Collateral teams should cite the archive reference if anyone asks where the approved wording comes from?"
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "11:47:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Yes, @Serena Ribeiro. Point them to CAL-REG-ALLER-2026-031 for the source of the claim language. I'll update the Regulatory Submission Briefing and the Product Risk Register this afternoon."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "12:05:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Noted. HelioPack's print run already uses the accepted wording, so no artwork change is needed."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Post-Launch Safety Reporting Readiness",
+                        "Type": "Channel",
+                        "Channel": "Regulatory",
+                        "Path": "Content/Documents/Demo1/Channel_Threads/Regulatory/Post-Launch Safety Reporting Readiness.md",
+                        "Members": [
+                            "Cassandra Dunn",
+                            "David Power",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -5,
+                                "Time": "10:00:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Ahead of launch, a reminder of how adverse event reports will flow once ALLER is on the market. Anything the field or the Launch Office hears about a possible side effect must reach Compliance within one business day, even if it seems minor or second-hand. We'll run a mock adverse event drill on Thursday, October 8 to test the hand-off end to end."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "10:12:00",
+                                "Sender": "David Power",
+                                "Message": "Understood. I'll cover the one-business-day rule in the last field training module so every rep hears it before launch."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "10:18:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Does that include comments we hear in market research interviews after launch? We'll still be talking to providers."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "10:26:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Yes, @Serena Ribeiro. Any mention of a possible adverse event in an interview counts. Please add a short reporting step to your interview guide and send it to me for a look before the October drill."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "10:31:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Will do. I'll have the updated interview guide to you by October 2."
+                            }
+                        ]
+                    }
+                ],
+                "SharedMailboxes": [
+                    {
+                        "Alias": "launch-office",
+                        "DisplayName": "Caldova Launch Office",
+                        "Email": "launch-office@<TENANTPREFIX>.onmicrosoft.com",
+                        "FullAccess": [
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "SendAs": [
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                        ]
                     }
                 ]
             }
@@ -503,6 +1181,10 @@
                 {
                     "Title": "Financial Investigation Cases",
                     "Description": "Channel for financial investigation discussions and updates"
+                },
+                {
+                    "Title": "Supplier Payments",
+                    "Description": "Supplier payment runs, payment holds and releases, and remittance questions for Finance Team investigations."
                 }
             ],
             "Content": {
@@ -572,7 +1254,122 @@
                         "ModifiedBy": "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com"
                     }
                 ],
-                "Meetings": [],
+                "Meetings": [
+                    {
+                        "Title": "CASE-002 Case Review",
+                        "StartOffset": -9,
+                        "StartTime": "14:00:05",
+                        "DurationMinutes": 9,
+                        "Organizer": "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com",
+                        "TranscriptPath": "Content/Documents/Demo2/Meeting_Transcripts/CASE-002 Case Review.docx",
+                        "Attendees": [
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo2/Meeting_Agendas/CASE-002 Case Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo2/Meeting_Chats/CASE-002 Case Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -9,
+                                    "Time": "13:20:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "The draft position is attached to CASE-002 in the Financial Investigation Case list. Please skim Section 3 of the Contract Manufacturing Agreement before we start."
+                                },
+                                {
+                                    "Offset": -9,
+                                    "Time": "13:48:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "I'll be there. Coming straight from another call, so I may be a minute late."
+                                },
+                                {
+                                    "Offset": -9,
+                                    "Time": "14:03:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "The change order log export is in the case folder if you want it on screen."
+                                },
+                                {
+                                    "Offset": -9,
+                                    "Time": "14:25:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "After we hung up I checked BluePeak Biologics' Q1, Q2 and Q3 2026 invoices. There are no earlier investigation or deviation charges, so L004 is the first one from them this year."
+                                },
+                                {
+                                    "Offset": -9,
+                                    "Time": "14:32:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Useful. I'll add that to the internal case notes."
+                                },
+                                {
+                                    "Offset": -8,
+                                    "Time": "09:02:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Written position sent to @Charlotte Waltson for confirmation."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "Title": "Supplier Payment Hold Review",
+                        "StartOffset": -1,
+                        "StartTime": "10:00:05",
+                        "DurationMinutes": 8,
+                        "Organizer": "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                        "TranscriptPath": "Content/Documents/Demo2/Meeting_Transcripts/Supplier Payment Hold Review.docx",
+                        "Attendees": [
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo2/Meeting_Agendas/Supplier Payment Hold Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo2/Meeting_Chats/Supplier Payment Hold Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -1,
+                                    "Time": "09:15:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Agenda is in the invite. Three items for the 1 October run: BluePeak L004, Summit Dose L007 and the Atlas bank change."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "09:40:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "I'll bring the delegation matrix wording on investigation and rework charges."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "09:58:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Joining now."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "10:04:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Procurement Delegation Matrix note for the record: any investigation charge requires a written change order regardless of amount."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "10:20:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "As promised: Summit Dose Manufacturing has until 9 October to produce an approved change order for L007. If they can't, the line is rejected, not just held."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "10:26:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Noted. I'll put 9 October in the hold reason and tell them through the Accounts Payable mailbox."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "10:31:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Thanks. If it gets rejected I'll open the case."
+                                }
+                            ]
+                        }
+                    }
+                ],
                 "EmailThreads": [
                     {
                         "Title": "Supplier Invoice Clarification",
@@ -605,6 +1402,30 @@
                         "CreatedBy": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
                         "ModifiedOffset": -2,
                         "ModifiedBy": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "HelioPack Pharma Services September Invoice",
+                        "Path": "Content/Documents/Demo2/Shared_Mailbox_Threads/finance-ap/HelioPack Pharma Services September Invoice.md",
+                        "CreatedOffset": -16,
+                        "CreatedBy": "finance-ap@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -15,
+                        "ModifiedBy": "finance-ap@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "Crescent GMP Labs Payment Status",
+                        "Path": "Content/Documents/Demo2/Shared_Mailbox_Threads/finance-ap/Crescent GMP Labs Payment Status.md",
+                        "CreatedOffset": -9,
+                        "CreatedBy": "finance-ap@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -6,
+                        "ModifiedBy": "finance-ap@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "Summit Dose Manufacturing Disputed Rework Charge",
+                        "Path": "Content/Documents/Demo2/Shared_Mailbox_Threads/finance-ap/Summit Dose Manufacturing Disputed Rework Charge.md",
+                        "CreatedOffset": -6,
+                        "CreatedBy": "finance-ap@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -1,
+                        "ModifiedBy": "finance-ap@<TENANTPREFIX>.onmicrosoft.com"
                     }
                 ],
                 "Chats": [
@@ -730,6 +1551,355 @@
                                 "Time": "16:40:00",
                                 "Sender": "Charlotte Waltson",
                                 "Message": "Thanks. Keep me posted."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Babak Shammas - Cassandra Dunn",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo2/Chats_OneOnOne/Babak Shammas - Cassandra Dunn.md",
+                        "Members": [
+                            "Babak Shammas",
+                            "Cassandra Dunn"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -13,
+                                "Time": "09:40:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Cassandra, Charlotte asked me to loop you in on L004 today. It's logged as CASE-002 in the Financial Investigation Case list. Do you want the escalation email today or first thing tomorrow?"
+                            },
+                            {
+                                "Offset": -13,
+                                "Time": "09:52:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Tomorrow morning is fine. Before you send it, attach BluePeak Biologics' written reply. I want their own words saying it's billable, not a summary."
+                            },
+                            {
+                                "Offset": -13,
+                                "Time": "10:05:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Will do. Their account lead put it in writing yesterday."
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "16:05:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Read it. Section 3 of the Contract Manufacturing Agreement is clear and their reply doesn't even mention it. I'll draft the written position over the weekend."
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "16:12:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Once the position goes out, how long do they have to respond?"
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "16:20:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Ten business days under the Supplier Master Agreement. If it goes out on Tuesday 22 September, their deadline is 6 October. I'll put that date in the letter, but please don't post it in the channel until it has been sent."
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "08:30:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Noted. I've put 6 October in my calendar and L004 stays on hold until then at the very least."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Babak Shammas - David Power",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo2/Chats_OneOnOne/Babak Shammas - David Power.md",
+                        "Members": [
+                            "Babak Shammas",
+                            "David Power"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -7,
+                                "Time": "11:10:00",
+                                "Sender": "David Power",
+                                "Message": "Babak, quick one. I saw your L004 note in Finance Operations. Is the BluePeak Biologics dispute going to hold up BP-ALLER drug substance? I'm planning Q4 commitments around their next batch."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "11:24:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "It shouldn't. We only withheld L004. The undisputed lines on INV-SUP-009-2026-Q4-L004 go out in tomorrow's Thursday payment run."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "11:27:00",
+                                "Sender": "David Power",
+                                "Message": "Good. Has anyone on their side hinted at slowing work while it's disputed?"
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "11:41:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "I asked their account lead directly this morning. They confirmed the next BP-ALLER drug substance batch still starts on 12 October and is not linked to the dispute."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "11:45:00",
+                                "Sender": "David Power",
+                                "Message": "That's what I needed. I'll keep 12 October in my plan. If it moves, can you tell me before it hits the channel?"
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "11:50:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Yes, I'll message you first."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Cassandra Dunn - Charlotte Waltson",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo2/Chats_OneOnOne/Cassandra Dunn - Charlotte Waltson.md",
+                        "Members": [
+                            "Cassandra Dunn",
+                            "Charlotte Waltson"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -5,
+                                "Time": "11:30:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Charlotte, the BluePeak Biologics amendment draft is in your inbox. Before you approve it, can we agree the order for offering the same wording to the other contract manufacturers?"
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "11:42:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Northstar Fill Finish first. After their deviation charge earlier this month I don't want to wait for their renewal."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "11:50:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Agreed. Then Summit Dose Manufacturing, and Aster Ridge Biomanufacturing and Atlas Regional Manufacturing at their renewals."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "11:58:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Fine. Can you have the Northstar version ready by the end of October?"
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "12:04:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Yes, 30 October. I'll keep the pre-approval, 48-hour notice and audit clauses word for word so Legal only has to review them once."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "08:15:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "The BluePeak version went out yesterday. Keep the 30 October date for Northstar. I'll tell their account team it's coming."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "08:22:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Will do."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Round-Value Line Check",
+                        "Type": "Group",
+                        "Path": "Content/Documents/Demo2/Chats_Group/Round-Value Line Check.md",
+                        "Members": [
+                            "Babak Shammas",
+                            "Cassandra Dunn",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -2,
+                                "Time": "09:10:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "@Cassandra Dunn as you asked, I've started the monthly fraud prevention check on round-value invoice lines. @Serena Ribeiro can you send me the September supplier spend extract you used for the summary?"
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "09:25:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Sending now. It has every supplier invoice line from 1 to 25 September with the purchase order reference."
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "15:40:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "First pass done. 212 lines in the extract, and 3 round-value lines of $5,000 or more."
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "15:46:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Which suppliers?"
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "15:58:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Valence Cold Chain Logistics, an expedited shipment at $12,000. HelioPack Pharma Services, carton artwork changes at $8,000. Evergreen Excipients, a sample charge at $5,000."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "14:20:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Valence and HelioPack both match their signed rate cards. Evergreen Excipients has no purchase order line for the samples, so I'm holding that one and asking them for the PO."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "14:31:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Good. Record the reason on the hold. If they can't produce a PO, it comes to me."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "14:35:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "I'll show the Evergreen line as held in the October spend summary."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Atlas Bank Detail Change",
+                        "Type": "Group",
+                        "Path": "Content/Documents/Demo2/Chats_Group/Atlas Bank Detail Change.md",
+                        "Members": [
+                            "Babak Shammas",
+                            "Cassandra Dunn",
+                            "Charlotte Waltson"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -7,
+                                "Time": "10:15:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Atlas Regional Manufacturing has asked us to change their remittance bank account. Under the Invoice Approval Policy that's a hold trigger, so their open invoices are on hold until we verify it. @Charlotte Waltson @Cassandra Dunn FYI."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "10:22:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Right call. Verify by phone using the number we already hold on the supplier record, not anything in the request email."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "10:30:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "I know their finance director. I'll call tomorrow."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "16:05:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Called Atlas this afternoon. The change is genuine: they are moving banks after their parent company was acquired. They'll send a signed letter on letterhead."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:40:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Signed letter received and it matches the call. Vendor record updated. The new account applies from the 1 October payment run and the old account closes on 15 October."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:48:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Thanks. Keep the call note and the letter with the vendor record so audit can trace it."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:55:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Done. I'll take the Atlas hold to Tuesday's payment hold review for release."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Weekly Supplier Payment Run",
+                        "Type": "Channel",
+                        "Channel": "Supplier Payments",
+                        "Path": "Content/Documents/Demo2/Channel_Threads/Supplier Payments/Weekly Supplier Payment Run.md",
+                        "Members": [
+                            "Babak Shammas",
+                            "Cassandra Dunn",
+                            "Charlotte Waltson",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -16,
+                                "Time": "09:00:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Starting this week, supplier payment runs go out every Thursday. Holds for a run must be entered by Wednesday 17:00 with a reason code. Anything entered after the cutoff moves to the following week's run."
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "09:20:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Please make the reason codes match the decision states in the Invoice Approval Policy so the holds and the Financial Investigation Case list line up."
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "09:34:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Yes. The codes are HELD, DISPUTED and ESCALATED, plus CO-MISSING when a non-routine line has no approved change order."
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "10:02:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Works for me. Copy me on any hold above $50,000 so it doesn't surprise the budget owners."
+                            },
+                            {
+                                "Offset": -16,
+                                "Time": "10:15:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "I'll take the run totals into the monthly spend summary from now on."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Holds for the 1 October Payment Run",
+                        "Type": "Channel",
+                        "Channel": "Supplier Payments",
+                        "Path": "Content/Documents/Demo2/Channel_Threads/Supplier Payments/Holds for the 1 October Payment Run.md",
+                        "Members": [
+                            "Babak Shammas",
+                            "Charlotte Waltson",
+                            "Cassandra Dunn",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -1,
+                                "Time": "16:30:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Holds entered for Thursday's run: BluePeak Biologics L004 on INV-SUP-009-2026-Q4-L004 (ESCALATED), Summit Dose Manufacturing rework line L007 on ALLER-CAP 50 mg (CO-MISSING), and the Evergreen Excipients sample charge (HELD). Atlas Regional Manufacturing is released after the bank detail verification. 46 invoices go out on 1 October."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "16:41:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Thanks. None of the new holds are above $50,000, so nothing else needed from me."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "16:50:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Confirming L004 stays escalated until BluePeak Biologics responds to our position."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "17:05:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Got it. I'll show all three as held in the October spend summary, with 46 invoices in the run."
                             }
                         ]
                     }
@@ -1087,6 +2257,21 @@
                             "Content/Documents/Demo2/SharePoint_Documents/Contract Manufacturing Agreement.pdf"
                         ]
                     }
+                ],
+                "SharedMailboxes": [
+                    {
+                        "Alias": "finance-ap",
+                        "DisplayName": "Caldova Accounts Payable",
+                        "Email": "finance-ap@<TENANTPREFIX>.onmicrosoft.com",
+                        "FullAccess": [
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "SendAs": [
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com"
+                        ]
+                    }
                 ]
             }
         },
@@ -1110,6 +2295,10 @@
                 {
                     "Title": "Capacity Planning",
                     "Description": "Channel for capacity planning discussions and updates"
+                },
+                {
+                    "Title": "Supplier Escalations",
+                    "Description": "Escalations of supplier capacity, lead-time and lot release issues that need Procurement action and a named owner"
                 }
             ],
             "Content": {
@@ -1186,7 +2375,53 @@
                         "StartTime": "10:00:05",
                         "DurationMinutes": 6,
                         "Organizer": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo3/Meeting_Transcripts/Supplier Quarterly Review.docx"
+                        "TranscriptPath": "Content/Documents/Demo3/Meeting_Transcripts/Supplier Quarterly Review.docx",
+                        "Attendees": [
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo3/Meeting_Agendas/Supplier Quarterly Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo3/Meeting_Chats/Supplier Quarterly Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -20,
+                                    "Time": "09:15:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Agenda is attached to the invite. Please have the Current Supplier Scorecard open; we'll walk it supplier by supplier."
+                                },
+                                {
+                                    "Offset": -20,
+                                    "Time": "09:40:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "I've added a note on Evergreen Excipients. No findings, but their GMP certificate is up for renewal on 15 December, so I'd like it tracked."
+                                },
+                                {
+                                    "Offset": -20,
+                                    "Time": "09:56:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Joining now. Scorecard is the version I updated last week."
+                                },
+                                {
+                                    "Offset": -20,
+                                    "Time": "10:03:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "@Cassandra Dunn thanks, let's capture the certificate renewal as a tracking item, not a finding."
+                                },
+                                {
+                                    "Offset": -20,
+                                    "Time": "10:12:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Actions: Babak turns the raw material demand forecast into a firm number for next week. I prepare capacity options. Cassandra tracks the Evergreen certificate renewal."
+                                },
+                                {
+                                    "Offset": -19,
+                                    "Time": "08:45:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Evergreen renewal reminder is set for 1 December so we have two weeks of buffer."
+                                }
+                            ]
+                        }
                     },
                     {
                         "Title": "Emergency Capacity Review",
@@ -1194,7 +2429,54 @@
                         "StartTime": "14:00:10",
                         "DurationMinutes": 7,
                         "Organizer": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo3/Meeting_Transcripts/Emergency Capacity Review.docx"
+                        "TranscriptPath": "Content/Documents/Demo3/Meeting_Transcripts/Emergency Capacity Review.docx",
+                        "Attendees": [
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo3/Meeting_Agendas/Emergency Capacity Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo3/Meeting_Chats/Emergency Capacity Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -11,
+                                    "Time": "13:20:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Pre-reads for this afternoon: Capacity Planning Report and Raw Material Demand Forecast. Background is Babak's capacity shortfall alert from Wednesday."
+                                },
+                                {
+                                    "Offset": -11,
+                                    "Time": "13:48:00",
+                                    "Sender": "David Power",
+                                    "Message": "I'll be on a couple of minutes after the start, finishing an account call."
+                                },
+                                {
+                                    "Offset": -11,
+                                    "Time": "13:55:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Forecast workbook is ready if anyone wants the detail behind the 35%."
+                                },
+                                {
+                                    "Offset": -11,
+                                    "Time": "14:03:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "For context: Meridian's account manager told me by phone this morning they can cover about 60% of the AUR-API-7 increase in the first quarter, not the full amount."
+                                },
+                                {
+                                    "Offset": -11,
+                                    "Time": "14:12:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Actions: Babak costs both options before Monday. I write the Supplier Expansion Proposal. No supply dates to accounts until the steering committee."
+                                },
+                                {
+                                    "Offset": -11,
+                                    "Time": "14:15:00",
+                                    "Sender": "David Power",
+                                    "Message": "Understood on dates."
+                                }
+                            ]
+                        }
                     },
                     {
                         "Title": "Procurement Steering Committee",
@@ -1202,7 +2484,61 @@
                         "StartTime": "11:00:08",
                         "DurationMinutes": 6,
                         "Organizer": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
-                        "TranscriptPath": "Content/Documents/Demo3/Meeting_Transcripts/Procurement Steering Committee.docx"
+                        "TranscriptPath": "Content/Documents/Demo3/Meeting_Transcripts/Procurement Steering Committee.docx",
+                        "Attendees": [
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com",
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo3/Meeting_Agendas/Procurement Steering Committee.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo3/Meeting_Chats/Procurement Steering Committee.md",
+                            "Messages": [
+                                {
+                                    "Offset": -2,
+                                    "Time": "10:15:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "One decision today: the Supplier Expansion Proposal. It's the version with Babak's approval condition and Cassandra's regulatory line added."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "10:40:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "I've asked Signal Ridge Regulatory Services to be on standby for questions after the meeting."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "10:56:00",
+                                    "Sender": "David Power",
+                                    "Message": "Joining from the sales floor, might be on mute."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "11:02:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Cost model summary is on page two of the proposal if anyone wants the numbers while we talk."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "11:08:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Approved. Actions: I issue the RFP to Aster Ridge and Atlas this week. Cassandra confirms the regulatory notification with Signal Ridge. Babak tracks the approval condition in the RFP pricing."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "09:30:00",
+                                    "Sender": "Cassandra Dunn",
+                                    "Message": "Signal Ridge confirmed a notification is needed for the new Atlas line. They want the site validation summary at least 30 days before the first commercial batch."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "09:42:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Thanks @Cassandra Dunn. I'll put the 30-day validation summary deadline into the Atlas expansion plan."
+                                }
+                            ]
+                        }
                     }
                 ],
                 "EmailThreads": [
@@ -1236,6 +2572,30 @@
                         "CreatedOffset": -2,
                         "CreatedBy": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
                         "ModifiedOffset": -1,
+                        "ModifiedBy": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "Aster Ridge Line 2 Maintenance Notice",
+                        "Path": "Content/Documents/Demo3/Shared_Mailbox_Threads/procurement-desk/Aster Ridge Line 2 Maintenance Notice.md",
+                        "CreatedOffset": -8,
+                        "CreatedBy": "procurement-desk@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -7,
+                        "ModifiedBy": "babak.shammas@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "ALLER Tablet RFP Bidder Questions",
+                        "Path": "Content/Documents/Demo3/Shared_Mailbox_Threads/procurement-desk/ALLER Tablet RFP Bidder Questions.md",
+                        "CreatedOffset": -2,
+                        "CreatedBy": "procurement-desk@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -1,
+                        "ModifiedBy": "procurement-desk@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "RM-72 Lead Time Change",
+                        "Path": "Content/Documents/Demo3/Shared_Mailbox_Threads/procurement-desk/RM-72 Lead Time Change.md",
+                        "CreatedOffset": -8,
+                        "CreatedBy": "procurement-desk@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -7,
                         "ModifiedBy": "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
                     }
                 ],
@@ -1340,6 +2700,347 @@
                                 "Time": "09:00:00",
                                 "Sender": "Babak Shammas",
                                 "Message": "@Charlotte Waltson I updated the scorecard with Meridian's red capacity rating."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Charlotte Waltson and Babak Shammas",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo3/Chats_OneOnOne/Charlotte Waltson and Babak Shammas.md",
+                        "Members": [
+                            "Charlotte Waltson",
+                            "Babak Shammas"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -11,
+                                "Time": "16:05:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Thanks for walking everyone through the forecast today. Can you have both options costed before I start the proposal on Monday morning?"
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "16:20:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Yes. I'll cost Atlas expansion and the RFP route side by side. Honest view: even if Atlas adds tablet capacity, Meridian is still the binding constraint on AUR-API-7."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "16:24:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Agreed. I'll keep that as a stated risk in the proposal rather than bury it."
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "07:55:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Costing is in your inbox. For the Atlas expansion I've budgeted three validation batches at 140,000 USD each, plus a 10% contingency on the qualification work. That contingency is the number I'd defend if the committee pushes back."
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "08:10:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Helpful. I'll quote the batch count but keep the per-batch figure out of the proposal until the RFP responses are in."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "17:40:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Anything you want me to raise on Monday before the vote?"
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "17:52:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Only the prior written approval condition on investigation and rework charges. If that holds, I'm comfortable with the rest of the cost model."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Charlotte Waltson and David Power",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo3/Chats_OneOnOne/Charlotte Waltson and David Power.md",
+                        "Members": [
+                            "Charlotte Waltson",
+                            "David Power"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -11,
+                                "Time": "15:50:00",
+                                "Sender": "David Power",
+                                "Message": "Sorry for pushing in the group chat. Two of my largest accounts are building their first-quarter plans now and want something from us on ALLER-20."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "15:58:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Understood. Please don't give dates yet. You can say we are adding tablet capacity and will confirm supply timing once the plan is approved."
+                            },
+                            {
+                                "Offset": -11,
+                                "Time": "16:02:00",
+                                "Sender": "David Power",
+                                "Message": "That works as a holding line. When can I expect something firmer?"
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "11:30:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "The committee approved Atlas and the RFP. Still no dates to accounts. RFP responses are due on 20 October."
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "11:34:00",
+                                "Sender": "David Power",
+                                "Message": "Fair. Can I at least give the account teams a target for when they'll hear?"
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "11:41:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Yes. I'll send you a written supply outlook note for your account teams by 27 October, once the responses are scored. Until then the holding line stands."
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "11:43:00",
+                                "Sender": "David Power",
+                                "Message": "Thanks, I'll tell the team to expect it."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Charlotte Waltson and Serena Ribeiro",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo3/Chats_OneOnOne/Charlotte Waltson and Serena Ribeiro.md",
+                        "Members": [
+                            "Charlotte Waltson",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -12,
+                                "Time": "17:05:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Quick one before tomorrow's emergency review. If the 35% increase turns out high, does the capacity problem go away?"
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "17:20:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Not really. My low case is plus 22%. Even at that level Aster Ridge would pass 100% utilisation in the second month after launch."
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "17:24:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "That's useful. So the expansion case doesn't depend on the high forecast."
+                            },
+                            {
+                                "Offset": -12,
+                                "Time": "17:27:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Correct. I'd still present plus 35% as the planning case and keep the low case as a sensitivity."
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "11:20:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Thanks for backing the forecast in the committee. Can you add the low case to your forecast notes so it travels with the proposal?"
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "11:26:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Will do. I'll label it as a sensitivity, not a second forecast."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "RFP Evaluation Panel",
+                        "Type": "Group",
+                        "Path": "Content/Documents/Demo3/Chats_Group/RFP Evaluation Panel.md",
+                        "Members": [
+                            "Charlotte Waltson",
+                            "Babak Shammas",
+                            "Cassandra Dunn"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -1,
+                                "Time": "10:40:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "The RFP is out to Aster Ridge Biomanufacturing and Atlas Regional Manufacturing. Responses are due 20 October. Let's agree how we score them before anything arrives."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "10:52:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Suggest we each score independently against the Supplier Evaluation Criteria and only compare afterwards."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "11:05:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Agreed. Owners by criterion: @Cassandra Dunn quality and compliance, @Babak Shammas commercial terms, and I'll take capacity and ramp, delivery performance, and risk and resilience."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "11:18:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Fine with me. I'll use the GMP certificate review step from the Supplier Onboarding Checklist as my evidence standard for both bidders."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "11:31:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "I'll check every price line for the change-order split and the prior written approval wording on rework."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "11:46:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Consensus scoring session on 22 October, the morning after we close individual scores. I'll send the invite."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "ALLER-20 Supply Outlook",
+                        "Type": "Group",
+                        "Path": "Content/Documents/Demo3/Chats_Group/ALLER-20 Supply Outlook.md",
+                        "Members": [
+                            "Charlotte Waltson",
+                            "David Power",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -5,
+                                "Time": "09:10:00",
+                                "Sender": "David Power",
+                                "Message": "Ahead of Monday's steering committee: my account teams have logged 14 open ALLER-20 availability requests as of this morning."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:18:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "That lines up with the forecast. Most of those requests are from accounts already in the ALLER-10 base."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:25:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Thanks both. @David Power can you share the count by region so I can show it next to the forecast?"
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:40:00",
+                                "Sender": "David Power",
+                                "Message": "Will do. Roughly two thirds are North America, the rest Europe."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:52:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Good. I'll use the 14 requests as supporting evidence for demand, not as a commitment to any of them."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "10:05:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "@Charlotte Waltson I'll make sure the forecast notes reference the request count so it isn't double-counted later."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "RM-72 Lead Time Extension",
+                        "Type": "Channel",
+                        "Channel": "Supplier Escalations",
+                        "Path": "Content/Documents/Demo3/Channel_Threads/Supplier Escalations/RM-72 Lead Time Extension.md",
+                        "Members": [
+                            "Babak Shammas",
+                            "Charlotte Waltson",
+                            "Cassandra Dunn"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -7,
+                                "Time": "09:30:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Escalation: Meridian API Works has formally notified the Procurement Desk that RM-72 lead times are extending for orders placed after 1 October. AUR-API-7 lead times are unchanged. Details are in the shared mailbox."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "09:45:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Thanks. Please pull the first-quarter RM-72 purchase order forward so it is placed before 1 October and holds the current lead time."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "10:02:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "On it. I also propose raising our RM-72 safety stock target from 6 to 8 weeks of cover while the longer lead time is in effect."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "10:10:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Approved. You own the safety stock change and the purchase order. Please note both in the scorecard comments."
+                            },
+                            {
+                                "Offset": -7,
+                                "Time": "10:35:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "No compliance concern with the earlier order. Same material specification, same certificates of analysis."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "14:20:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Purchase order for first-quarter RM-72 placed today with Meridian. Safety stock target updated to 8 weeks."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Aster Ridge Lot Release Recovery",
+                        "Type": "Channel",
+                        "Channel": "Supplier Escalations",
+                        "Path": "Content/Documents/Demo3/Channel_Threads/Supplier Escalations/Aster Ridge Lot Release Recovery.md",
+                        "Members": [
+                            "Charlotte Waltson",
+                            "Cassandra Dunn",
+                            "Babak Shammas"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -19,
+                                "Time": "09:15:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Following yesterday's quarterly review: Aster Ridge Biomanufacturing had two late tablet lot releases this quarter because of line scheduling. The recovery plan is a weekly Tuesday line-scheduling call with their planning lead, which I will own."
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "09:32:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "For the record, both late lots passed release testing. This is a scheduling issue, not a quality one."
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "09:50:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Do we want a measurable target attached to the recovery plan?"
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "10:05:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Yes. Aster Ridge needs to reach 95% on-time lot release by the end of the fourth quarter. If they miss it, delivery stays amber on the scorecard."
+                            },
+                            {
+                                "Offset": -19,
+                                "Time": "10:12:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Noted. I'll add the 95% target to the scorecard comments."
                             }
                         ]
                     }
@@ -1629,6 +3330,22 @@
                             }
                         ]
                     }
+                ],
+                "SharedMailboxes": [
+                    {
+                        "Alias": "procurement-desk",
+                        "DisplayName": "Caldova Procurement Desk",
+                        "Email": "procurement-desk@<TENANTPREFIX>.onmicrosoft.com",
+                        "FullAccess": [
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "cassandra.dunn@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "SendAs": [
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com"
+                        ]
+                    }
                 ]
             }
         },
@@ -1652,6 +3369,10 @@
                 {
                     "Title": "Dynamics - D365 - Sales Hub",
                     "Description": ""
+                },
+                {
+                    "Title": "Key Accounts",
+                    "Description": "Account plans, renewals, escalations and pipeline for Caldova's priority healthcare accounts."
                 }
             ],
             "Content": {
@@ -1689,7 +3410,130 @@
                         "ModifiedBy": "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com"
                     }
                 ],
-                "Meetings": [],
+                "Meetings": [
+                    {
+                        "Title": "Meridian Health Alliance Account Review",
+                        "StartOffset": -2,
+                        "StartTime": "10:00:05",
+                        "DurationMinutes": 9,
+                        "Organizer": "david.power@<TENANTPREFIX>.onmicrosoft.com",
+                        "TranscriptPath": "Content/Documents/Demo4/Meeting_Transcripts/Meridian Health Alliance Account Review.docx",
+                        "Attendees": [
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo4/Meeting_Agendas/Meridian Health Alliance Account Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo4/Meeting_Chats/Meridian Health Alliance Account Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -2,
+                                    "Time": "09:20:00",
+                                    "Sender": "David Power",
+                                    "Message": "Agenda is in the invite. Pre-read: Renewal Strategy and the Meridian Health Alliance Engagement Summary."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "09:48:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "I'll bring current invoice status from Dynamics."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "09:56:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "Running two minutes late, finishing another call."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "10:04:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "The Valence shipment record is in the CAL-CASE-001 notes if anyone wants the hub handover times."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "10:16:00",
+                                    "Sender": "David Power",
+                                    "Message": "Actions from today: David replies to Amelia Brooks on the delivery timeline and CAL-QUO-008. Charlotte drafts the continuity commitment. Serena keeps the committee dossier on track. CAL-CASE-001 stays open."
+                                },
+                                {
+                                    "Offset": -2,
+                                    "Time": "10:24:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "On the renewal: I'll act as executive sponsor for Meridian. The continuity commitment will cover ALLER-10 and ALLER-20 tablets only, and the letter goes to Amelia by 2 October."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "09:10:00",
+                                    "Sender": "David Power",
+                                    "Message": "Thanks, Charlotte. Amelia confirmed she'll review the letter with her CFO before the committee."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "Title": "Q4 Pipeline and Renewal Review",
+                        "StartOffset": -1,
+                        "StartTime": "14:00:05",
+                        "DurationMinutes": 8,
+                        "Organizer": "david.power@<TENANTPREFIX>.onmicrosoft.com",
+                        "TranscriptPath": "Content/Documents/Demo4/Meeting_Transcripts/Q4 Pipeline and Renewal Review.docx",
+                        "Attendees": [
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com",
+                            "charlotte.waltson@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "Agenda": "Content/Documents/Demo4/Meeting_Agendas/Q4 Pipeline and Renewal Review.md",
+                        "Chat": {
+                            "Path": "Content/Documents/Demo4/Meeting_Chats/Q4 Pipeline and Renewal Review.md",
+                            "Messages": [
+                                {
+                                    "Offset": -1,
+                                    "Time": "13:15:00",
+                                    "Sender": "David Power",
+                                    "Message": "Pre-read for this afternoon: Renewal Strategy and Territory Review. I'll pull the pipeline straight from Dynamics."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "13:40:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Dynamics now shows the Meridian formulary review and the Lakeshore rollout closed as lost, both with deferred funding as the reason."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "13:58:00",
+                                    "Sender": "Charlotte Waltson",
+                                    "Message": "Joining from the warehouse, video off."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "14:03:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "For context on Pinecrest, the visit notes are in Field Engagement under the initial adoption sales visit."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "14:18:00",
+                                    "Sender": "Serena Ribeiro",
+                                    "Message": "One thing I didn't raise in the room: Sofia Morgan told me Pinecrest's pharmacy and therapeutics committee meets on 5 November, and she wants ALLER-10 evaluation packs on site by 29 October so clinicians can try them first."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "14:25:00",
+                                    "Sender": "David Power",
+                                    "Message": "That changes the timing. @Babak Shammas let's plan the Pinecrest quote to land before the 29 October date rather than waiting for the 90-day close."
+                                },
+                                {
+                                    "Offset": -1,
+                                    "Time": "17:45:00",
+                                    "Sender": "Babak Shammas",
+                                    "Message": "Will do. I'll draft the Pinecrest quote from the opportunity lines this week."
+                                }
+                            ]
+                        }
+                    }
+                ],
                 "EmailThreads": [
                     {
                         "Title": "Customer Escalation",
@@ -1714,6 +3558,22 @@
                         "CreatedBy": "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
                         "ModifiedOffset": -12,
                         "ModifiedBy": "david.power@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "Northbridge ALLER-INJ delivery confirmation",
+                        "Path": "Content/Documents/Demo4/Shared_Mailbox_Threads/sales-support/Northbridge ALLER-INJ delivery confirmation.md",
+                        "CreatedOffset": -9,
+                        "CreatedBy": "sales-support@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -6,
+                        "ModifiedBy": "sales-support@<TENANTPREFIX>.onmicrosoft.com"
+                    },
+                    {
+                        "Title": "Cedar Valley ALLER-CAP 25 mg packaging documentation",
+                        "Path": "Content/Documents/Demo4/Shared_Mailbox_Threads/sales-support/Cedar Valley ALLER-CAP 25 mg packaging documentation.md",
+                        "CreatedOffset": -10,
+                        "CreatedBy": "sales-support@<TENANTPREFIX>.onmicrosoft.com",
+                        "ModifiedOffset": -7,
+                        "ModifiedBy": "sales-support@<TENANTPREFIX>.onmicrosoft.com"
                     }
                 ],
                 "Chats": [
@@ -1776,6 +3636,258 @@
                                 "Sender": "David Power",
                                 "Message": "Renewal Strategy updated with the adoption data."
                             }
+                        ]
+                    },
+                    {
+                        "Title": "Cassandra Dunn - David Power",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo4/Chats_OneOnOne/Cassandra Dunn - David Power.md",
+                        "Members": [
+                            "Cassandra Dunn",
+                            "David Power"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -9,
+                                "Time": "09:15:00",
+                                "Sender": "David Power",
+                                "Message": "Cassandra, Cedar Valley Healthcare's formulary committee wants updated ALLER-CAP 25 mg packaging documentation for their renewal review. Marcus Reed asked through Sales Support last night and it's logged as CAL-CASE-004. Can you clear the pack before it goes out?"
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "09:48:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "Yes. Send me exactly what you plan to share. Only the current approved leaflet, carton artwork and storage statement, nothing from the marketing side."
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "10:05:00",
+                                "Sender": "David Power",
+                                "Message": "Sent you all three. Can you check the leaflet is the right revision? I found two versions on the shared drive."
+                            },
+                            {
+                                "Offset": -8,
+                                "Time": "08:40:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "The leaflet you sent is Rev 3, which is correct. Rev 2 is withdrawn, so if anyone has it saved locally it must not go to a customer. The pack is approved under compliance reference CMP-2026-118."
+                            },
+                            {
+                                "Offset": -8,
+                                "Time": "08:52:00",
+                                "Sender": "David Power",
+                                "Message": "Perfect. I'll quote CMP-2026-118 in the case notes on CAL-CASE-004 and send it to Marcus this morning."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "13:10:00",
+                                "Sender": "Cassandra Dunn",
+                                "Message": "One more thing, for the Lakeshore ALLER-20 education session with Oliver Chen: titration content has to stay within the regulatory-approved dosing language, and no comparisons with competitor products in the slides."
+                            },
+                            {
+                                "Offset": -6,
+                                "Time": "13:18:00",
+                                "Sender": "David Power",
+                                "Message": "Understood. Serena is building the deck from approved material only. I'll send it to you for sign-off before the session."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "David Power - Serena Ribeiro",
+                        "Type": "OneOnOne",
+                        "Path": "Content/Documents/Demo4/Chats_OneOnOne/David Power - Serena Ribeiro.md",
+                        "Members": [
+                            "David Power",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -1,
+                                "Time": "08:30:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Before the pipeline review: I spoke to Daniel Kim at Lakeshore Regional Health about the rollout. The deferral is real. Their budget for the wider ALLER rollout has moved to the fiscal year that starts on 1 April."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "08:41:00",
+                                "Sender": "David Power",
+                                "Message": "So the ALLER rollout opportunity closes as lost today. Does it touch the ALLER-20 education session?"
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "08:50:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "No, the training goes ahead. Oliver Chen has 32 clinicians signed up across two sittings on 7 October, and Daniel will coordinate the departmental rollout from here on."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "08:58:00",
+                                "Sender": "David Power",
+                                "Message": "Good. Then the training is our bridge to April. I'll keep Lakeshore at low risk in the Renewal Strategy."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "09:02:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "Agreed. I'll build the session deck from approved material only and send it to you and Cassandra by 2 October."
+                            },
+                            {
+                                "Offset": -1,
+                                "Time": "09:05:00",
+                                "Sender": "David Power",
+                                "Message": "Thanks. Charlotte owns the rollout opportunity in Dynamics, so I'll let her close it out."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Meridian Billing and Delivery",
+                        "Type": "Group",
+                        "Path": "Content/Documents/Demo4/Chats_Group/Meridian Billing and Delivery.md",
+                        "Members": [
+                            "David Power",
+                            "Babak Shammas",
+                            "Charlotte Waltson"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -5,
+                                "Time": "11:02:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "@David Power Meridian's CAL-INV-006 for 23,850 still shows Partially Shipped in Dynamics. Before I send the standard reminder, is the delivery actually complete?"
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "11:10:00",
+                                "Sender": "David Power",
+                                "Message": "As far as I know everything left the warehouse. @Charlotte Waltson do we have Valence's proof of delivery for the last leg?"
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "11:34:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Valence Cold Chain Logistics delivered all of it, but the proof of delivery for the final two pallets hasn't been uploaded. Their reference is VCL-POD-48213. I've chased their account manager."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "11:40:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Then I'll hold the reminder on CAL-INV-006 until that proof of delivery lands. CAL-INV-001 for 2,850 is a separate shipment and stays on the normal schedule."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "11:45:00",
+                                "Sender": "David Power",
+                                "Message": "Agreed. The last thing Amelia Brooks needs is a payment chaser on the shipment she escalated."
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "08:20:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Update on VCL-POD-48213: still with Valence. They've committed to upload it by 2 October."
+                            },
+                            {
+                                "Offset": -2,
+                                "Time": "08:26:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Noted. CAL-INV-006 stays untouched until then and I'll update the status once it's in."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Q4 key account priorities",
+                        "Type": "Channel",
+                        "Channel": "Key Accounts",
+                        "Path": "Content/Documents/Demo4/Channel_Threads/Key Accounts/Q4 key account priorities.md",
+                        "Members": [
+                            "David Power",
+                            "Serena Ribeiro",
+                            "Babak Shammas",
+                            "Charlotte Waltson"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -5,
+                                "Time": "09:00:00",
+                                "Sender": "David Power",
+                                "Message": "Q4 priorities for our key accounts:\n1. Meridian Health Alliance: renewal next quarter. CAL-CASE-001 stays open until Amelia Brooks confirms the delivery timeline.\n2. Lakeshore Regional Health: ALLER-20 clinical training with Oliver Chen.\n3. Northbridge Medical Network and Pinecrest Community Health: both new opportunities at discovery, 10 percent.\n4. Cedar Valley Healthcare: packaging documentation for the renewal review.\nEvery touchpoint goes into the Field Engagement app."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:20:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "I'll add formulary timing for each account to the Renewal Strategy as I confirm it."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "09:41:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Northbridge and Pinecrest are on my list in Dynamics. The Pinecrest initial adoption visit with Sofia Morgan is logged; Saturday was the only day she could do."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "10:05:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "For Northbridge, Hannah Evans asked that the discovery call include their clinical operations team, not only procurement. I've proposed 8 October."
+                            },
+                            {
+                                "Offset": -5,
+                                "Time": "10:12:00",
+                                "Sender": "David Power",
+                                "Message": "@Charlotte Waltson 8 October works. @Babak Shammas please run it as the ALLER-INJ product demonstration we already have logged for Priya Patel."
+                            }
+                        ]
+                    },
+                    {
+                        "Title": "Harborview order cancellation closed out",
+                        "Type": "Channel",
+                        "Channel": "Key Accounts",
+                        "Path": "Content/Documents/Demo4/Channel_Threads/Key Accounts/Harborview order cancellation closed out.md",
+                        "Members": [
+                            "Charlotte Waltson",
+                            "David Power",
+                            "Babak Shammas",
+                            "Serena Ribeiro"
+                        ],
+                        "Messages": [
+                            {
+                                "Offset": -9,
+                                "Time": "15:00:00",
+                                "Sender": "Charlotte Waltson",
+                                "Message": "Closing the loop on Harborview Clinical Group: CAL-CASE-005 is resolved. CAL-ORD-005 for 20,900 was canceled before shipment, so nothing went out and no invoice will be issued. Elena Rossi has the confirmation."
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "15:22:00",
+                                "Sender": "David Power",
+                                "Message": "Thanks. I spoke to Elena this morning. The funding was deferred, not withdrawn. Their budget board meets on 15 January and she intends to bring the ALLER-CAP 50 mg order back then."
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "15:40:00",
+                                "Sender": "Babak Shammas",
+                                "Message": "Good to know. I'll check there's no stray billing record against CAL-ORD-005 on the finance side."
+                            },
+                            {
+                                "Offset": -9,
+                                "Time": "16:02:00",
+                                "Sender": "Serena Ribeiro",
+                                "Message": "I'll keep the Harborview expansion interest lead warm and note the January date against it."
+                            }
+                        ]
+                    }
+                ],
+                "SharedMailboxes": [
+                    {
+                        "Alias": "sales-support",
+                        "DisplayName": "Caldova Sales Support",
+                        "Email": "sales-support@<TENANTPREFIX>.onmicrosoft.com",
+                        "FullAccess": [
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com",
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com",
+                            "babak.shammas@<TENANTPREFIX>.onmicrosoft.com"
+                        ],
+                        "SendAs": [
+                            "david.power@<TENANTPREFIX>.onmicrosoft.com",
+                            "serena.ribeiro@<TENANTPREFIX>.onmicrosoft.com"
                         ]
                     }
                 ]

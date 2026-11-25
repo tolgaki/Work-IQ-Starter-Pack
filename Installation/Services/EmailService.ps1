@@ -91,7 +91,10 @@ function Add-InboxMessage {
         [string]$InReplyTo,
         [string]$References,
         [string]$ConversationTopic,
-        [string]$ConversationIndex
+        [string]$ConversationIndex,
+        # inbox for received copies, sentitems for the sender's copy.
+        [ValidateSet("inbox", "sentitems")]
+        [string]$Folder = "inbox"
     )
 
     $sentUtc = $SentDate.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
@@ -117,7 +120,7 @@ function Add-InboxMessage {
     if ($References) { $message.singleValueExtendedProperties += @{ id = "String 0x1039"; value = $References } }
     $body = $message | ConvertTo-Json -Depth 10
 
-    $uri = "$graphBaseUrl/users/$MailboxEmail/mailFolders/inbox/messages"
+    $uri = "$graphBaseUrl/users/$MailboxEmail/mailFolders/$Folder/messages"
     $maxAttempts = 6
     $delaySeconds = 20
     for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
@@ -179,9 +182,17 @@ function Import-UserEmails {
     Write-InstallLogAction -Message "Importing email threads for site '$($Site.URL)'..."
     $users = @($Settings.Users)
 
+    # Shared mailboxes from every site can be addressed by display name.
+    $sharedMailboxes = @($ContentConfig.Sites | ForEach-Object { $_.Content.SharedMailboxes } | Where-Object { $_ })
+
+    # A From/To entry is a persona's full name, a shared mailbox display name, or an external
+    # "Full Name <address>". Only internal addresses (users and shared mailboxes) get a copy.
     function Find-EmailUser([string]$Name) {
         $user = $users | Where-Object { "$($_.FirstName) $($_.LastName)" -eq $Name } | Select-Object -First 1
-        if ($user) { return [PSCustomObject]@{ Name = $Name; Email = $user.Email } }
+        if ($user) { return [PSCustomObject]@{ Name = $Name; Email = $user.Email; Internal = $true } }
+        $shared = $sharedMailboxes | Where-Object { $_.DisplayName -eq $Name } | Select-Object -First 1
+        if ($shared) { return [PSCustomObject]@{ Name = $shared.DisplayName; Email = $shared.Email; Internal = $true } }
+        if ($Name -match '^\s*(.+?)\s*<([^<>@\s]+@[^<>\s]+)>\s*$') { return [PSCustomObject]@{ Name = $Matches[1]; Email = $Matches[2]; Internal = $false } }
         return $null
     }
 
@@ -226,7 +237,8 @@ function Import-UserEmails {
 
                 $sender = Find-EmailUser $message.From
                 $recipients = @($message.To | ForEach-Object { Find-EmailUser $_ } | Where-Object { $_ })
-                if (-not $sender -or $recipients.Count -eq 0) {
+                $internalRecipients = @($recipients | Where-Object { $_.Internal })
+                if (-not $sender -or $recipients.Count -eq 0 -or ($internalRecipients.Count -eq 0 -and -not $sender.Internal)) {
                     Write-InstallLogAction -Message "Skipped '$($message.Subject)' in '$($thread.Title)': could not match sender '$($message.From)' or recipients '$($message.To -join ', ')' to a user." -Level Warning
                     continue
                 }
@@ -241,20 +253,23 @@ function Import-UserEmails {
                 $inReplyTo = $parentMessageId
                 $referenceChain = $references -join ' '
 
-                foreach ($recipient in $recipients) {
-                    $messageId = Add-InboxMessage -MailboxEmail $recipient.Email -From $sender -Recipients $recipients `
+                # Each internal recipient gets an Inbox copy; an internal sender also gets a Sent Items copy.
+                $deliveries = @($internalRecipients | ForEach-Object { [PSCustomObject]@{ Mailbox = $_.Email; Folder = "inbox" } })
+                if ($sender.Internal) { $deliveries += [PSCustomObject]@{ Mailbox = $sender.Email; Folder = "sentitems" } }
+                foreach ($delivery in $deliveries) {
+                    $messageId = Add-InboxMessage -MailboxEmail $delivery.Mailbox -Folder $delivery.Folder -From $sender -Recipients $recipients `
                         -Subject $message.Subject -BodyHtml $bodyHtml -SentDate $sentDate -MailHeaders $MailHeaders `
                         -InternetMessageId $internetMessageId -InReplyTo $inReplyTo -References $referenceChain `
                         -ConversationTopic $topic -ConversationIndex ([Convert]::ToBase64String($indexBytes))
-                    $recorded += [PSCustomObject]@{ Mailbox = $recipient.Email; MessageId = $messageId }
-                    Write-InstallLogAction -Message "Delivered '$($message.Subject)' from $($sender.Email) to $($recipient.Email) (sent $($sentDate.ToString('yyyy-MM-dd HH:mm')))."
+                    $recorded += [PSCustomObject]@{ Mailbox = $delivery.Mailbox; MessageId = $messageId }
+                    Write-InstallLogAction -Message "Delivered '$($message.Subject)' from $($sender.Email) to the $($delivery.Folder) of $($delivery.Mailbox) (sent $($sentDate.ToString('yyyy-MM-dd HH:mm')))."
                     $imported++
                 }
 
                 $parentMessageId = $internetMessageId
                 $references += $internetMessageId
             }
-            Write-InstallLogAction -Message "Imported email thread '$($thread.Title)' ($($messages.Count) messages, $imported inbox deliveries)." -Level Success
+            Write-InstallLogAction -Message "Imported email thread '$($thread.Title)' ($($messages.Count) messages, $imported mailbox copies)." -Level Success
         }
         catch {
             Write-InstallLogAction -Message "Failed to import email thread '$($thread.Title)': $($_.Exception.Message)" -Level Error
@@ -297,9 +312,14 @@ function Remove-ImportedEmails {
         Write-InstallLogAction -Message "Removed $removed imported email(s) by ID."
     }
 
-    if (-not $Settings) { return }
+    $mailboxes = @()
+    if ($Settings) { $mailboxes += @($Settings.Users | ForEach-Object { $_.Email }) }
+    if ($ContentPath -and (Test-Path -LiteralPath $ContentPath)) {
+        $mailboxes += @((Get-Content -LiteralPath $ContentPath -Raw | ConvertFrom-Json).Sites | ForEach-Object { $_.Content.SharedMailboxes } | Where-Object { $_ } | ForEach-Object { $_.Email })
+    }
+    if ($mailboxes.Count -eq 0) { return }
     Write-InstallLogAction -Message "Sweeping remaining imported emails (category '$script:ImportedEmailCategory')..."
-    foreach ($user in $Settings.Users) {
+    foreach ($user in @($mailboxes | Select-Object -Unique | ForEach-Object { [PSCustomObject]@{ Email = $_ } })) {
         try {
             $uri = "$graphBaseUrl/users/$($user.Email)/messages?`$filter=categories/any(c:c eq '$script:ImportedEmailCategory')&`$select=id&`$top=50"
             $removed = 0

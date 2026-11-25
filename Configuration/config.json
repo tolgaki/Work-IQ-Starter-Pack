@@ -19,6 +19,8 @@
     "ClientId": "",
     "ProvisionUserEmails": true,
     "InstallDynamicsFOContent": false,
-    "TenantPrefix": ""
+    "TenantPrefix": "",
+    "ProvisionUserChatsAndMeetings": true,
+    "ProvisionSharedMailboxes": true
   }
 }

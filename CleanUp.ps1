@@ -124,7 +124,7 @@ try {
         throw 'Cleanup requires an existing app registration with all required permissions and admin consent already granted. Run InstallWorkIQStarterPack.ps1 to create or configure one first.'
     }
 
-    $removeMicrosoft365 = Read-MiniCleanupChoice 'Do you want to remove the demo Teams (and their groups and sites), demo users, imported emails, and generated files?' -Default $true
+    $removeMicrosoft365 = Read-MiniCleanupChoice 'Do you want to remove the demo Teams (and their groups and sites), demo users, imported emails and chats, shared mailboxes, organizer meetings, and generated files?' -Default $true
     $removeLogs = Read-MiniCleanupChoice "Delete most recent log files? (contains the demo users' temporary passwords)"
     $removeAppRegistration = Read-MiniCleanupChoice "Delete application registration (ClientId: $clientId)?"
     Write-Host 'D365 Sales & CS cleanup deletes demo Emails, Cases, Invoices, Orders, Quotes, Opportunities, Leads, Accounts, and Product catalog records by their IDs in Content/contentDynamics.json.'
@@ -310,16 +310,52 @@ try {
             # The sites to remove always come from the pristine content.json; the custom (persona-swapped)
             # copy defines the same sites.
             $contentPath = Join-Path -Path $PSScriptRoot -ChildPath "Content/content.json"
-            # Deleting from real user mailboxes requires a Teams chat migration certificate and access token.
-            if (((Test-Path -LiteralPath $customUsersPath) -or (Test-Path -LiteralPath $customContentPath)) -and (Test-Path -LiteralPath $migrationCertificatePath)) {
+            # Chats, organizer-calendar meetings and mail are removed with the certificate (application) token.
+            $appHeaders = $null
+            if (Test-Path -LiteralPath $migrationCertificatePath) {
                 try {
-                    $mailToken = Get-TeamsChatMigrationAccessToken -ClientId $config.Settings.ClientId `
+                    $appToken = Get-TeamsChatMigrationAccessToken -ClientId $config.Settings.ClientId `
                         -TenantPrefix $config.Settings.TenantPrefix -CertificatePath $migrationCertificatePath
+                    $appHeaders = @{ Authorization = "Bearer $appToken" }
+                }
+                catch {
+                    Write-InstallLogAction -Message "Could not sign in with the Teams chat migration certificate: $($_.Exception.Message)" -Level Warning
+                }
+            }
+
+            # One-on-one, group and meeting companion chats, and meetings on organizers' calendars, recorded by the installer.
+            if ($appHeaders) {
+                . (Join-Path $PSScriptRoot 'Installation/Services/ChatService.ps1') -PersonalContentStatePath $configurationPaths.PersonalContentStatePath
+                try { Remove-WorkIQChats -MigrationHeaders $appHeaders }
+                catch { Write-InstallLogAction -Message "Could not remove imported chats: $($_.Exception.Message)" -Level Warning }
+                try { Remove-WorkIQOrganizerMeetings -MigrationHeaders $appHeaders }
+                catch { Write-InstallLogAction -Message "Could not remove organizer meetings: $($_.Exception.Message)" -Level Warning }
+            }
+            elseif (Test-Path -LiteralPath $configurationPaths.PersonalContentStatePath) {
+                Write-InstallLogAction -Message "Imported chats and organizer meetings were not removed (no certificate token). They are listed in $($configurationPaths.PersonalContentStatePath)." -Level Warning
+            }
+
+            # Shared mailboxes (Exchange Online PowerShell).
+            $contentText = Get-Content -LiteralPath $contentPath -Raw
+            if (($contentText | ConvertFrom-Json).Sites | ForEach-Object { $_.Content.SharedMailboxes } | Where-Object { $_ }) {
+                try {
+                    . (Join-Path $PSScriptRoot 'Installation/Services/SharedMailboxService.ps1')
+                    Connect-WorkIQExchangeOnline -TenantPrefix $config.Settings.TenantPrefix
+                    Remove-SharedMailboxes -ContentPath $contentPath -TenantPrefix $config.Settings.TenantPrefix
+                }
+                catch {
+                    Write-InstallLogAction -Message "Could not remove shared mailboxes: $($_.Exception.Message)" -Level Warning
+                }
+            }
+
+            # Deleting from real user mailboxes requires a Teams chat migration certificate and access token.
+            if (((Test-Path -LiteralPath $customUsersPath) -or (Test-Path -LiteralPath $customContentPath)) -and $appHeaders) {
+                try {
                     $mailSettings = $null
                     if (Test-Path -LiteralPath $customUsersPath) {
                         $mailSettings = [PSCustomObject]@{ Users = (Get-Content -LiteralPath $customUsersPath -Raw | ConvertFrom-Json) }
                     }
-                    Remove-ImportedEmails -Settings $mailSettings -ContentPath $customContentPath -MailHeaders @{ Authorization = "Bearer $mailToken" }
+                    Remove-ImportedEmails -Settings $mailSettings -ContentPath $customContentPath -MailHeaders $appHeaders
                 }
                 catch {
                     Write-InstallLogAction -Message "Could not remove imported emails: $($_.Exception.Message)" -Level Warning

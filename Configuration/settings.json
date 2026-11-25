@@ -14,7 +14,10 @@
         ],
         "GraphApplication": [
             "Teamwork.Migrate.All",
-            "Mail.ReadWrite"
+            "Mail.ReadWrite",
+            "Chat.Create",
+            "Calendars.ReadWrite",
+            "Chat.ManageDeletion.All"
         ],
         "SharePointDelegate": [
             "AllSites.FullControl"

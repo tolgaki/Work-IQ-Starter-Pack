@@ -3,7 +3,7 @@
 Demo sites, users, and content used to explore Work IQ on a demo or developer tenant.
 
 ### DO NOT USE THIS IN PRODUCTION.
-The installer creates users, Teams, SharePoint sites, and **writes emails directly into the users' mailboxes** (tagged with the category `WorkIQStarterPack`), chat messages into the Teams channels, and uploads documents in SharePoint Online and Teams channels. It can also upload business data in Dynamics 365 (Sales, Customer Service, and Finance and Operations).
+The installer creates users, Teams, SharePoint sites and shared mailboxes, **writes emails directly into the users' and shared mailboxes** (tagged with the category `WorkIQStarterPack`), imports chat history into Teams channels and into one-on-one and group chats, creates past Teams meetings on the users' calendars, and uploads documents in SharePoint Online and Teams channels. It can also upload business data in Dynamics 365 (Sales, Customer Service, and Finance and Operations).
 Only run it against a demo or developer tenant.
 
 ## Overview
@@ -37,10 +37,12 @@ The pack has one installer and one cleanup script. Both handle Microsoft 365 and
 
 - Users (5 demo users, or your own existing users), their licenses, and profile photos
 - Microsoft Teams and their SharePoint sites, with channels
-- Documents uploaded with the right authors and dates, and past Teams meetings created on each team's calendar with their transcripts (Word documents) linked from the channel
+- Documents uploaded with the right authors and dates
+- Past Teams meetings on the organizer's, attendees' and team's calendars, with agendas, transcripts (Word documents), and a companion group chat for the meeting discussion
 - SharePoint lists, libraries, content types, views, and managed-metadata term sets
-- Teams chat history, imported with the Graph channel migration API
-- Email threads, delivered to each recipient's inbox
+- Teams channel conversations (threads with replies) in several channels, imported with the Graph channel migration API
+- One-on-one and group chats, imported with the Graph beta chat migration API
+- Email threads, delivered to each recipient's Inbox and the sender's Sent Items, including shared mailboxes such as a procurement desk or accounts payable
 - Dynamics 365 Sales, Customer Service, and Finance and Operations data plus a custom Power App with persistence storage on Microsoft Dataverse
 
 Read the [user manual](./USER-MANUAL.md) for detailed instructions on running the scripts and configuring their input parameters and settings.

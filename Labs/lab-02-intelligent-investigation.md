@@ -114,6 +114,24 @@ The email evidence refers to a quality policy and a deviation record. Do not ass
 
 **Expected observation:** The shipped correspondence supports disputing and escalating the supplier-caused investigation charge and reports no approved change order. The packet must still expose missing primary records rather than claiming to have inspected attachments that were not retrieved.
 
+## Exercise 4 (optional): Explore every surface
+
+Babak's investigation also has context outside the documents and the Financial Investigation Cases channel: one-on-one and group chats, threads in the **Supplier Payments** channel, companion chats for the **CASE-002 Case Review** and **Supplier Payment Hold Review** meetings, and the **Caldova Accounts Payable** shared mailbox. Each prompt below can be answered only from one of those places.
+
+1. Sign in to [Microsoft 365 Copilot Chat](https://copilot.cloud.microsoft/chat) as Babak. He is a member of every conversation below and has Full Access to Caldova Accounts Payable.
+2. Submit each prompt in a new conversation. You can also ask the **Caldova Invoice Investigation** orchestrator in **Preview** and compare its Work IQ tool calls.
+3. Compare the answer with the expected evidence, and open the citation to confirm it comes from the listed source.
+
+| Prompt | Where the answer is | Expected evidence |
+|---|---|---|
+| `When does BluePeak Biologics have to respond to our position on L004?` | One-on-one chat between Babak and Cassandra | 6 October: ten business days under the Supplier Master Agreement after the position goes out on Tuesday 22 September. Cassandra asked Babak not to post the date in the channel until the letter was sent. |
+| `What did the September round-value line check find?` | Group chat **Round-Value Line Check** (Babak, Cassandra, Serena) | 212 invoice lines, with 3 round-value lines of $5,000 or more. Valence Cold Chain Logistics ($12,000) and HelioPack Pharma Services ($8,000) match their rate cards. The Evergreen Excipients $5,000 sample charge is held because it has no purchase order. |
+| `How many invoices went out in the 1 October payment run, and what was held?` | **Supplier Payments** channel thread **Holds for the 1 October Payment Run** | 46 invoices. Held: BluePeak Biologics L004 (ESCALATED), Summit Dose Manufacturing L007 (CO-MISSING), and the Evergreen Excipients sample charge (HELD). Atlas Regional Manufacturing was released after the bank detail check. |
+| `What deadline did we give Summit Dose Manufacturing for the L007 change order?` | Group chat **Meeting chat: Supplier Payment Hold Review** | 9 October. If Summit Dose Manufacturing can't produce an approved change order by then, the line is rejected, not just held. |
+| `Why was Crescent GMP Labs paid late, and what's the remittance reference?` | Caldova Accounts Payable thread **Payment status - INV-CG-2026-0877** (Babak is also copied) | The invoice missed the 17 September run because Quality logged the testing receipt late. It was paid in the 24 September run under remittance reference `RMT-2026-0924-031`. |
+
+**Expected observation:** Each answer cites a chat, a channel thread, a meeting chat, or an email, not a document or list item. The meeting chat is a group chat named "Meeting chat: Supplier Payment Hold Review"; the chat inside the calendar event is empty. These facts add context only: none of them changes the escalated state of `CASE-002`.
+
 ## Product references
 
 - [GitHub Copilot harness connected agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-other-agents)

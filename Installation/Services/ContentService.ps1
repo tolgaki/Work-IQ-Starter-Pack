@@ -240,13 +240,21 @@ function Add-TeamsChatMessages {
         [TimeSpan]$RunJitter = [TimeSpan]::FromMilliseconds((Get-Date).Second * 1000 + (Get-Date).Millisecond),
         # Pre-built messages (e.g. the meeting transcript posts from Add-TeamMeetings) imported in the
         # same migration session, because a channel can only be migrated once.
-        $ExtraMessages = @()
+        $ExtraMessages = @(),
+        # Group chats to create alongside the site's chats (the meeting companion chats from Add-TeamMeetings).
+        $ExtraChats = @(),
+        # When false, only channel conversations are imported (1:1, group and companion chats are skipped).
+        [bool]$IncludePersonalChats = $true
     )
 
-    $hasChats = $Site.Content -and $Site.Content.Chats -and $Site.Content.Chats.Count -gt 0
-    if (-not $hasChats -and @($ExtraMessages).Count -eq 0) {
+    $conversations = @($Site.Content.Chats | Where-Object { $_ })
+    if ($conversations.Count -eq 0 -and @($ExtraMessages).Count -eq 0 -and @($ExtraChats).Count -eq 0) {
         return
     }
+
+    # Chats in content.json have a Type: Channel (default - a thread in a team channel), OneOnOne or Group.
+    $channelConversations = @($conversations | Where-Object { (Get-ChatType $_) -eq 'Channel' })
+    $personalConversations = @($conversations | Where-Object { (Get-ChatType $_) -ne 'Channel' }) + @($ExtraChats)
 
     try {
         $team = Get-TeamByMailNickName -MailNickName $Site.URL
@@ -254,33 +262,168 @@ function Add-TeamsChatMessages {
             throw "No Teams team found for site '$($Site.URL)'. Run Add-TeamSite first."
         }
         $teamId = $team.GroupId
-        # Chats go in the site's first channel (see Add-TeamChannels), falling back to General when
-        # the site defines none - the same channel the site's documents are uploaded to.
-        $channelName = if ($Site.Channels -and $Site.Channels[0].Title) { $Site.Channels[0].Title } else { "General" }
-        $channelId = Get-TeamChannelId -TeamId $teamId -ChannelName $channelName
+        # Threads go in their Channel, defaulting to the site's first channel (see Add-TeamChannels), falling back
+        # to General when the site defines none - the same channel the site's documents are uploaded to.
+        # Meeting transcript posts always go in that first channel.
+        $defaultChannel = if ($Site.Channels -and $Site.Channels[0].Title) { $Site.Channels[0].Title } else { "General" }
 
-        $chatMessages = foreach ($chat in @($Site.Content.Chats)) {
-            foreach ($message in $chat.Messages) {
-                $timestamp = (Get-Date).Date.AddDays($message.Offset).Add([TimeSpan]::Parse($message.Time)).Add($RunJitter)
-                [PSCustomObject]@{
-                    Timestamp = $timestamp
-                    Sender    = $message.Sender
-                    Message   = $message.Message
-                    ChatTitle = $chat.Title
-                    Members   = $chat.Members
+        $byChannel = [ordered]@{ $defaultChannel = @($ExtraMessages) }
+        foreach ($chat in $channelConversations) {
+            $channelName = if ($chat.Channel) { $chat.Channel } else { $defaultChannel }
+            if (-not $byChannel.Contains($channelName)) { $byChannel[$channelName] = @() }
+            $byChannel[$channelName] += @(ConvertTo-ChatMessageObjects -Chat $chat -RunJitter $RunJitter)
+        }
+
+        foreach ($channelName in $byChannel.Keys) {
+            $messages = @($byChannel[$channelName] | Sort-Object -Property Timestamp)
+            if ($messages.Count -eq 0) { continue }
+            try {
+                $channelId = Get-TeamChannelId -TeamId $teamId -ChannelName $channelName
+                $imported = Import-TeamsChatMessages -TeamId $teamId -ChannelId $channelId -Messages $messages -Settings $Settings -MigrationHeaders $MigrationHeaders
+                if ($imported) {
+                    Write-InstallLogAction -Message "Imported $imported chat messages into the '$channelName' channel of site '$($Site.URL)'."
                 }
             }
-        }
-        $messages = @($chatMessages) + @($ExtraMessages) | Sort-Object -Property Timestamp
-
-        $imported = Import-TeamsChatMessages -TeamId $teamId -ChannelId $channelId -Messages $messages -Settings $Settings -MigrationHeaders $MigrationHeaders
-        if ($imported) {
-            Write-InstallLogAction -Message "Imported $imported chat messages into the '$channelName' channel of site '$($Site.URL)'."
+            catch {
+                Write-InstallLogAction -Message "Failed to import chat messages into the '$channelName' channel of site '$($Site.URL)': $($_.Exception.Message)" -Level Error
+            }
         }
     }
     catch {
         Write-InstallLogAction -Message "Failed to import chat messages into site '$($Site.URL)': $($_.Exception.Message)" -Level Error
     }
+
+    if (-not $IncludePersonalChats) {
+        if ($personalConversations.Count -gt 0) {
+            Write-InstallLogAction -Message "Skipping $($personalConversations.Count) one-on-one/group chat(s) for site '$($Site.URL)' (ProvisionUserChatsAndMeetings is off)."
+        }
+        return
+    }
+
+    foreach ($chat in $personalConversations) {
+        $messages = @(ConvertTo-ChatMessageObjects -Chat $chat -RunJitter $RunJitter) + @($chat.ExtraMessages | Where-Object { $_ })
+        $null = Add-WorkIQChatConversation -Type (Get-ChatType $chat) -Title $chat.Title -MemberNames @($chat.Members) `
+            -Messages $messages -Scope $Site.URL -Settings $Settings -MigrationHeaders $MigrationHeaders
+    }
+}
+
+function Get-ChatType {
+    param([Parameter(Mandatory = $true)]$Chat)
+
+    if ([string]::IsNullOrWhiteSpace($Chat.Type)) { return 'Channel' }
+    return $Chat.Type
+}
+
+function ConvertTo-ChatMessageObjects {
+    # content.json chat messages (day Offset + Time) -> timestamped message objects for the importers.
+    param(
+        [Parameter(Mandatory = $true)]$Chat,
+        [TimeSpan]$RunJitter = [TimeSpan]::Zero
+    )
+
+    foreach ($message in @($Chat.Messages | Where-Object { $_ })) {
+        [PSCustomObject]@{
+            Timestamp = (Get-Date).Date.AddDays($message.Offset).Add([TimeSpan]::Parse($message.Time)).Add($RunJitter)
+            Sender    = $message.Sender
+            Message   = $message.Message
+            ChatTitle = $Chat.Title
+            Members   = $Chat.Members
+        }
+    }
+}
+
+function Test-StarterPackContent {
+    <#
+    Checks the content file before anything is provisioned and returns a list of problems (empty when valid):
+    chat types and member counts, senders and @mentions, channels, meeting people, shared mailboxes,
+    referenced files, and that nothing is dated in the future.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$ContentConfig,
+        [Parameter(Mandatory = $true)]$Settings
+    )
+
+    $problems = [System.Collections.Generic.List[string]]::new()
+    $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+    $userNames = @($Settings.Users | ForEach-Object { "$($_.FirstName) $($_.LastName)" })
+    $userEmails = @($Settings.Users | ForEach-Object { $_.Email })
+    $today = (Get-Date).Date
+    $sharedMailboxNames = @($ContentConfig.Sites | ForEach-Object { $_.Content.SharedMailboxes } | Where-Object { $_ } | ForEach-Object { $_.DisplayName })
+
+    function Test-Path-Exists([string]$RelativePath, [string]$Where) {
+        if ($RelativePath -and -not (Test-Path -LiteralPath (Join-Path $repoRoot $RelativePath))) {
+            $problems.Add("${Where}: file not found '$RelativePath'.")
+        }
+    }
+    function Test-Messages($Messages, [string[]]$Members, [string]$Where) {
+        foreach ($message in @($Messages | Where-Object { $_ })) {
+            if ($message.Sender -notin $Members) { $problems.Add("${Where}: sender '$($message.Sender)' is not a member.") }
+            try {
+                $when = $today.AddDays([int]$message.Offset).Add([TimeSpan]::Parse($message.Time))
+                if ($when -gt (Get-Date)) { $problems.Add("${Where}: message at offset $($message.Offset) $($message.Time) is in the future.") }
+            }
+            catch { $problems.Add("${Where}: invalid Offset/Time '$($message.Offset) $($message.Time)'.") }
+            foreach ($mention in [regex]::Matches([string]$message.Message, '(?<![\w@])@([A-Z][\w''-]+ [A-Z][\w''-]+)')) {
+                if ($mention.Groups[1].Value -in $userNames -and $mention.Groups[1].Value -notin $Members) {
+                    $problems.Add("${Where}: @$($mention.Groups[1].Value) is not a member of the conversation.")
+                }
+            }
+        }
+    }
+
+    foreach ($site in $ContentConfig.Sites) {
+        $channelNames = @($site.Channels | ForEach-Object { $_.Title })
+        foreach ($chat in @($site.Content.Chats | Where-Object { $_ })) {
+            $type = Get-ChatType $chat
+            $where = "Site '$($site.URL)' chat '$($chat.Title)'"
+            $members = @($chat.Members)
+            if ($type -notin 'Channel', 'OneOnOne', 'Group') { $problems.Add("${where}: unknown Type '$type'."); continue }
+            if ($type -eq 'OneOnOne' -and $members.Count -ne 2) { $problems.Add("${where}: a OneOnOne chat needs exactly 2 members.") }
+            if ($type -eq 'Group' -and $members.Count -lt 3) { $problems.Add("${where}: a Group chat needs at least 3 members.") }
+            if ($type -eq 'Channel' -and $chat.Channel -and $chat.Channel -notin $channelNames) { $problems.Add("${where}: channel '$($chat.Channel)' is not in the site's Channels.") }
+            foreach ($member in $members) { if ($member -notin $userNames) { $problems.Add("${where}: member '$member' is not a provisioned user.") } }
+            Test-Path-Exists $chat.Path $where
+            Test-Messages $chat.Messages $members $where
+        }
+
+        foreach ($meeting in @($site.Content.Meetings | Where-Object { $_ })) {
+            $where = "Site '$($site.URL)' meeting '$($meeting.Title)'"
+            if ($meeting.Organizer -notin $userEmails) { $problems.Add("${where}: organizer '$($meeting.Organizer)' is not a provisioned user.") }
+            foreach ($attendee in @($meeting.Attendees | Where-Object { $_ })) {
+                if ($attendee -notin $userEmails) { $problems.Add("${where}: attendee '$attendee' is not a provisioned user.") }
+            }
+            if ([int]$meeting.StartOffset -gt 0) { $problems.Add("${where}: StartOffset is in the future.") }
+            Test-Path-Exists $meeting.TranscriptPath $where
+            Test-Path-Exists $meeting.Agenda $where
+            if ($meeting.Chat) {
+                $people = @(@($meeting.Organizer) + @($meeting.Attendees) | ForEach-Object {
+                        $email = $_; $Settings.Users | Where-Object { $_.Email -eq $email } | ForEach-Object { "$($_.FirstName) $($_.LastName)" }
+                    })
+                Test-Path-Exists $meeting.Chat.Path "$where chat"
+                Test-Messages $meeting.Chat.Messages $people "$where chat"
+            }
+        }
+
+        foreach ($mailbox in @($site.Content.SharedMailboxes | Where-Object { $_ })) {
+            $where = "Site '$($site.URL)' shared mailbox '$($mailbox.Alias)'"
+            if (-not $mailbox.Alias -or -not $mailbox.DisplayName -or -not $mailbox.Email) { $problems.Add("${where}: Alias, DisplayName and Email are required.") }
+            foreach ($person in @($mailbox.FullAccess) + @($mailbox.SendAs) | Where-Object { $_ }) {
+                if ($person -notin $userEmails) { $problems.Add("${where}: '$person' is not a provisioned user.") }
+            }
+            foreach ($person in @($mailbox.SendAs | Where-Object { $_ })) {
+                if ($person -notin @($mailbox.FullAccess)) { $problems.Add("${where}: SendAs user '$person' also needs FullAccess.") }
+            }
+        }
+
+        foreach ($thread in @($site.Content.EmailThreads | Where-Object { $_ })) {
+            Test-Path-Exists $thread.Path "Site '$($site.URL)' email thread '$($thread.Title)'"
+        }
+    }
+
+    if (@($sharedMailboxNames | Group-Object | Where-Object Count -gt 1).Count) {
+        $problems.Add("Shared mailbox display names must be unique.")
+    }
+    return $problems.ToArray()
 }
 
 function Get-TeamChannelId {
@@ -413,9 +556,9 @@ function ConvertTo-TeamsChatMessageBody {
     return @{ contentType = "html"; content = $html.ToString(); mentions = $mentions }
 }
 
-# Which meeting posts were imported into which channel. The migration API can't de-duplicate and reading a
-# channel's messages needs another permission, so the installer keeps its own record, keyed by channel id
-# (a recreated channel has a new id and starts clean).
+# Which conversations (thread subjects and meeting posts) were imported into which channel. The migration API
+# can't de-duplicate and reading a channel's messages needs another permission, so the installer keeps its own
+# record, keyed by channel id (a recreated channel has a new id and starts clean).
 function Get-ImportedPostSubjects {
     param(
         [Parameter(Mandatory = $true)]
@@ -472,16 +615,18 @@ function Import-TeamsChatMessages {
     $channel = Invoke-GraphRestMethod -Uri "$migrationBaseUrl`?`$select=migrationMode,createdDateTime" -Headers $headers -Method Get
 
     if ($channel.migrationMode -eq "completed") {
-        # A completed channel can be migrated into again (startMigration), but the API does not de-duplicate.
-        # The chat history is only ever imported with the channel's first migration, so only the pre-rendered
-        # meeting posts that are not recorded as imported yet are added now.
-        $alreadyImported = Get-ImportedPostSubjects -ChannelId $ChannelId
-        $Messages = @($Messages | Where-Object { $_.Html -and $_.ChatTitle -notin $alreadyImported })
+        # A completed channel can be migrated into again (startMigration), but the API does not de-duplicate,
+        # so only conversations not recorded as imported are added. Older installs recorded only the meeting
+        # posts ("Meeting: ..."), not the chat threads from the channel's first migration - for those channels
+        # only the missing meeting posts are added.
+        $alreadyImported = @(Get-ImportedPostSubjects -ChannelId $ChannelId)
+        $legacyRecord = @($alreadyImported | Where-Object { $_ -notlike 'Meeting: *' }).Count -eq 0
+        $Messages = @($Messages | Where-Object { $_.ChatTitle -notin $alreadyImported -and ($_.Html -or -not $legacyRecord) })
         if ($Messages.Count -eq 0) {
-            Write-InstallLogAction -Message "Channel '$ChannelId' on team '$TeamId' was already migrated and has all of its meeting posts - skipping."
+            Write-InstallLogAction -Message "Channel '$ChannelId' on team '$TeamId' was already migrated and has all of its conversations - skipping."
             return 0
         }
-        Write-InstallLogAction -Message "Channel '$ChannelId' on team '$TeamId' was already migrated - importing $($Messages.Count) missing meeting post(s)."
+        Write-InstallLogAction -Message "Channel '$ChannelId' on team '$TeamId' was already migrated - importing $($Messages.Count) missing message(s)."
     }
 
     if ($channel.migrationMode -ne "inProgress") {
@@ -552,7 +697,7 @@ function Import-TeamsChatMessages {
         # Only seal the migration once every message has actually been sent - completing it after a
         # partial failure would permanently lock in a half-imported channel.
         $null = Invoke-GraphRestMethod -Uri "$migrationBaseUrl/completeMigration" -Headers $MigrationHeaders -Method Post
-        Add-ImportedPostSubjects -ChannelId $ChannelId -Subjects @($Messages | Where-Object { $_.Html } | ForEach-Object { $_.ChatTitle })
+        Add-ImportedPostSubjects -ChannelId $ChannelId -Subjects @($Messages | ForEach-Object { $_.ChatTitle } | Select-Object -Unique)
         return $Messages.Count
     }
     catch {

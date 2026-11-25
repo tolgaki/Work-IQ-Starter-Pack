@@ -3,7 +3,7 @@
 Demo sites, users, and content used to explore Work IQ on a demo or developer tenant.
 
 ### DO NOT USE THIS IN PRODUCTION.
-The installer creates users, Teams, SharePoint sites, and **writes emails directly into the users' mailboxes** (tagged with the category `WorkIQStarterPack`), chat messages into the Teams channels, and uploads documents in SharePoint Online and Teams channels. It can also upload business data in Dynamics 365 (Sales, Customer Service, and Finance and Operations).
+The installer creates users, Teams, SharePoint sites and shared mailboxes, **writes emails directly into the users' and shared mailboxes** (tagged with the category `WorkIQStarterPack`), imports chat history into Teams channels and into one-on-one and group chats, creates past Teams meetings on the users' calendars, and uploads documents in SharePoint Online and Teams channels. It can also upload business data in Dynamics 365 (Sales, Customer Service, and Finance and Operations).
 Only run it against a demo or developer tenant.
 
 ## Overview
@@ -21,16 +21,20 @@ The pack has one installer and one cleanup script. Both handle Microsoft 365 and
 
 - Users (5 demo users, or your own existing users), their licenses, and profile photos
 - Microsoft Teams and their SharePoint sites, with channels
-- Documents uploaded with the right authors and dates, and past Teams meetings created on each team's calendar with their transcripts (Word documents) linked from the channel
+- Documents uploaded with the right authors and dates
+- Past Teams meetings on the organizer's calendar, with the attendees and the team invited and a Teams join link, an agenda, and their transcripts (Word documents) linked from the invitation, the channel, and the meeting's companion chat (see [Teams conversations and meetings](#teams-conversations-and-meetings))
 - SharePoint lists, libraries, content types, views, and managed-metadata term sets
-- Teams chat history, imported with the Graph channel migration API
-- Email threads, delivered to each recipient's inbox
+- Teams channel conversations (threads with replies) in one or more channels, imported with the Graph channel migration API
+- One-on-one chats, group chats, and a companion group chat for each meeting, imported with the Graph **beta** chat migration API
+- Email threads, delivered to each internal recipient's Inbox and to the sender's Sent Items
+- Shared mailboxes (for example "Caldova Procurement Desk") with Full Access and Send As for the people who work them, and email threads to and from them, including external senders
 - Dynamics 365 Sales, Customer Service, and Finance and Operations data plus a custom Power App with persistence storage on Microsoft Dataverse
 
 ## Requirements
 - PowerShell 7.4.0 or later ([install](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)). It is available for Windows, Linux and Mac.
 - The `PnP.PowerShell` module. The installer installs it for the current user if it is missing. It is required to have version 3.4.1 or later.
 - The `Microsoft.PowerApps.Administration.PowerShell` module, used for Dynamics provisioning. It is installed for the current user if it is missing.
+- The `ExchangeOnlineManagement` module, used to create shared mailboxes (Microsoft Graph cannot create them). It is installed for the current user if it is missing, and the installer asks you to sign in to Exchange Online.
 - The Work IQ service principal (app ID `fdcc1f02-fc51-4226-8753-f668596af7f7`) gets enabled in the course of the set up in case it is missing. It is required for this demo.
 - A **Global Administrator** account (see [Permissions](#permissions)).
 - Licenses for the users (see [Licenses](#licenses)).
@@ -53,6 +57,8 @@ The pack has one installer and one cleanup script. Both handle Microsoft 365 and
     "InstallDynamicsFOContent": false,
     "DeployDynamicsDocuments": false,
     "ProvisionUserEmails": true,
+    "ProvisionUserChatsAndMeetings": true,
+    "ProvisionSharedMailboxes": true,
     "TapLifetimeInMinutes": 480,
     "TapIsUsableOnce": false,
     "AppRegistrationName": "WorkIQStarterPack",
@@ -149,6 +155,8 @@ New users get a temporary password and must change it at first sign-in. The pass
 
 To use your own users instead, answer "no" when the installer asks about demo users and enter 5 UPNs, or set `InstallDemoUsers: false` and `RealUserUpns` in the config file. Enter them in the following order: Marketing, Finance, Security/Governance, Finance 2, Sales. The installer looks them up in Entra ID and replaces the demo names and emails in the content with theirs. Demo user photos are only applied to demo users created by the provisioning script, not to already existing users.
 
+With your own users, the installer also asks whether to provision emails in their mailboxes and whether to provision one-on-one and group chats and calendar meetings for them (both default to no). With `-Config`, set `ProvisionUserEmails` and `ProvisionUserChatsAndMeetings`. When chats and meetings are off, meetings go on the team calendar only and only channel conversations are imported. Shared mailboxes follow `ProvisionUserEmails`; set `ProvisionSharedMailboxes: false` to skip them.
+
 ### Temporary Access Pass
 By default each demo user has to set up Microsoft Authenticator (or another MFA method) at first sign-in. To avoid that, run the separate `IssueTemporaryAccessPass.ps1` script after the installer to issue a [Temporary Access Pass](https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass) (TAP). It is not part of the installation and it is useful only for demo scenarios.
 
@@ -203,8 +211,11 @@ The app registration needs the permissions below. They are defined in [Configura
 - Policy.Read.All (checking whether Temporary Access Pass is enabled, via `IssueTemporaryAccessPass.ps1`; optional)
 
 #### Graph Application Permissions
-- Teamwork.Migrate.All (chat import)
-- Mail.ReadWrite (email import)
+- Teamwork.Migrate.All (channel and chat history import)
+- Mail.ReadWrite (email import into user and shared mailboxes)
+- Chat.Create (creates the one-on-one, group, and meeting companion chats)
+- Calendars.ReadWrite (creates the past meetings on the organizers' calendars)
+- Chat.ManageDeletion.All (deletes the imported chats during cleanup)
 
 #### SharePoint Delegated Permissions
 - AllSites.FullControl
@@ -216,7 +227,7 @@ The app registration needs the permissions below. They are defined in [Configura
 - Power Platform API: EnvironmentManagement.Environments.Read, EnvironmentManagement.Groups.ReadWrite, EnvironmentManagement.Settings.ReadWrite
 
 #### Certificate
-The two application permissions are used with certificate authentication. The installer generates a self-signed certificate (valid for 2 years) in `Installation/.certs/` for the default configuration, or `Generated/.certs/` beside an alternative configuration, and registers the public key on the app registration. The `.pfx` contains a private key. These generated folders are git-ignored within this repository; do not commit or share them.
+The application permissions are used with certificate authentication. The installer generates a self-signed certificate (valid for 2 years) in `Installation/.certs/` for the default configuration, or `Generated/.certs/` beside an alternative configuration, and registers the public key on the app registration. The `.pfx` contains a private key. These generated folders are git-ignored within this repository; do not commit or share them.
 
 ## Instructions
 1. Run `./InstallWorkIQStarterPack.ps1`.
@@ -225,13 +236,13 @@ The two application permissions are used with certificate authentication. The in
 4. Wait for the installer to finish all selected Microsoft 365 and Dynamics operations. Answer any applicable environment creation, F&O setup, and optional Dynamics SharePoint document prompts. Some steps wait for Microsoft 365 to catch up (team and site provisioning, mailbox creation for photos and email, and consent and certificate propagation, which can take a few minutes).
 5. Review the install log in `Logs/` (`InstallLog-YYYYMMDDXX.md`).
 
-The installer can be run again. Existing Teams are kept, but their owners and members are reset. Chat history is skipped if the channel was already imported. Emails are deleted and re-delivered.
+The installer can be run again. Existing Teams are kept, but their owners and members are reset. Channel conversations, chats, and meetings that were already imported are skipped (the installer records them in its state files, see [Generated files and logs](#generated-files-and-logs)), and new ones are added. Existing shared mailboxes are kept and their permissions re-applied. Emails are deleted and re-delivered.
 
 ## What gets installed
-- **Market Research Team** (private Team): a "Launch Readiness" channel, 9 documents, 5 past Teams meetings (with transcripts), 5 email threads, and 4 chats.
-- **Finance Team** (private Team): a "Financial Investigation Cases" channel, 8 documents, 4 email threads, and 3 chats. It also gets the Supplier Directory, Financial Investigation Cases, and Procurement Exception lists, and the Contract Library. The library uses a "WorkIQ Starter Pack" term group in the tenant term store.
-- **Procurement Team** (private Team): a "Capacity Planning" channel, 8 documents, 3 past Teams meetings, 4 email threads, and 3 chats. It also gets the Supplier Directory, Supplier Capacity Tracker, and RFPs lists.
-- **Sales Team** (private Team, only when both `InstallM365Content` and `InstallDynamicsContent` are `true`): a "Dynamics - D365 - Sales Hub" channel, 4 documents, 3 email threads, and 2 chats.
+- **Market Research Team** (private Team): "Launch Readiness" and "Regulatory" channels with 6 channel threads, 9 documents, 5 past Teams meetings (with transcripts, agendas, and companion chats), 3 one-on-one chats, 2 group chats, the **Caldova Launch Office** shared mailbox, and 7 email threads (2 of them with the shared mailbox).
+- **Finance Team** (private Team): "Financial Investigation Cases" and "Supplier Payments" channels with 5 channel threads, 8 documents, 2 past Teams meetings (with transcripts, agendas, and companion chats), 3 one-on-one chats, 2 group chats, the **Caldova Accounts Payable** shared mailbox, and 7 email threads (3 with the shared mailbox). It also gets the Supplier Directory, Financial Investigation Cases, and Procurement Exception lists, and the Contract Library. The library uses a "WorkIQ Starter Pack" term group in the tenant term store.
+- **Procurement Team** (private Team): "Capacity Planning" and "Supplier Escalations" channels with 5 channel threads, 8 documents, 3 past Teams meetings (with transcripts, agendas, and companion chats), 3 one-on-one chats, 2 group chats, the **Caldova Procurement Desk** shared mailbox, and 7 email threads (3 with the shared mailbox). It also gets the Supplier Directory, Supplier Capacity Tracker, and RFPs lists.
+- **Sales Team** (private Team, only when both `InstallM365Content` and `InstallDynamicsContent` are `true`): "Dynamics - D365 - Sales Hub" and "Key Accounts" channels with 4 channel threads, 4 documents, 2 past Teams meetings (with transcripts, agendas, and companion chats), 2 one-on-one chats, 1 group chat, the **Caldova Sales Support** shared mailbox, and 5 email threads (2 with the shared mailbox).
 - Profile photos for the demo users when Microsoft 365 content is selected.
 - **Dynamics 365 data**, when selected: Sales & Customer Service and/or Finance and Operations content (see [Dynamics 365 content](./docs/dynamics-365.md) and [Finance and Operations](./docs/finance-and-operations.md)).
 
@@ -239,8 +250,30 @@ The lists and libraries are added to the first channel as tabs, and the default 
 
 The sample documents live under [Content/Documents](./Content/Documents), in the Demo1 to Demo4 folders used by the sites in `content.json`. To create more, see [Generating new content](#generating-new-content).
 
+## Teams conversations and meetings
+
+Each conversation in `content.json` under a site's `Content.Chats` has a `Type`:
+
+| Type | What the installer creates | Who sees it |
+|---|---|---|
+| `Channel` (default) | A thread (first message plus replies) in the team channel named in `Channel`, or the site's first channel | Every member of the team |
+| `OneOnOne` | A one-on-one chat between the 2 `Members` | Those 2 people |
+| `Group` | A group chat with the `Members` (3 or more), titled with `Title` | Those people |
+
+Every message keeps its original sender and backdated time, and `@Full Name` mentions become real Teams mentions. One-on-one chats are unique per pair of people, so two conversations between the same pair land in the same chat. With your own users, a pair may already have a one-on-one chat; the demo messages are added to it, and cleanup does not delete chats that existed before the install (the demo messages stay in them).
+
+Each meeting in `Content.Meetings` is created as a past Teams meeting on the organizer's calendar, inviting the `Attendees` (or the people on the transcript's `Attendees:` line) and the team, so it also shows on the attendees' and the team's calendars. The invitation carries the `Agenda`, the attendee list, and links to the transcript and the companion chat. The installer also posts a message linking the transcript in the team's first channel, as before.
+
+**Meeting chats.** Microsoft Graph cannot import messages into a real meeting chat, so a meeting with a `Chat` gets a **companion group chat** named "Meeting chat: <title>" with the organizer and attendees. It holds the backdated discussion before, during, and after the meeting, and a message from the organizer linking the transcript just after the meeting ends. The real meeting chat stays empty.
+
+**Transcripts and recaps.** Graph has no API to write a meeting transcript or recap; they only exist for meetings that actually ran with transcription on. The transcripts are Word documents in the channel's `Meeting Transcripts` folder.
+
+**Beta API.** One-on-one and group chat history uses the Microsoft Graph beta chat migration API (`/beta/chats/{id}/startMigration`, messages, `completeMigration`), which can change. While a chat is being imported Teams shows an "import in progress" banner; it disappears when the import completes. If an import fails part-way the chat is left in import mode and the next run continues it.
+
+**Shared mailboxes.** A site's `Content.SharedMailboxes` defines shared mailboxes (`Alias`, `DisplayName`, `Email`, `FullAccess`, `SendAs`). Full Access is auto-mapped, so the mailbox appears in those users' Outlook. Email threads can address a shared mailbox by its display name, and external people as `Full Name <address>`; only internal addresses (users and shared mailboxes) receive a copy.
+
 ## Generating new content
-[Prompts/DocumentGenerationPrompt.md](./Content/Documents/Prompts/DocumentGenerationPrompt.md) is the prompt used to author the demo content: documents, meeting transcripts, email threads, and Teams chats. It fixes the product, supplier, and raw-material names so everything stays consistent across the demos.
+[Prompts/DocumentGenerationPrompt.md](./Content/Documents/Prompts/DocumentGenerationPrompt.md) is the prompt used to author the demo content: documents, meeting transcripts and agendas, email threads (including shared mailbox threads), and Teams conversations (channel threads, one-on-one and group chats, and meeting companion chats). It fixes the product, supplier, and raw-material names so everything stays consistent across the demos.
 
 You can use this prompt with GitHub Copilot, Microsoft 365 Copilot, Claude, Codex, or another assistant.
 
@@ -248,7 +281,7 @@ To generate new content:
 
 1. Give the assistant the generation prompt, [Configuration/settings.json](./Configuration/settings.json) for the demo users, and [Content/content.json](./Content/content.json) for the existing content structure. With repository access, reference these files in your request. In a chat without file access, paste the prompt and the relevant JSON sections instead.
 2. Ask it to generate the selected demo under `Content/Documents/<DemoName>/` and prepare the matching entries in `Content/content.json`, keeping the other demos unchanged. An example request is provided below.
-3. If the assistant only returns content in chat, save or export the files into the target demo folder and apply the proposed JSON changes yourself. Use actual Word (`.docx`) and PDF files for documents, Word (`.docx`) files for meeting transcripts, and Markdown for email threads and chats, as required by the prompt.
+3. If the assistant only returns content in chat, save or export the files into the target demo folder and apply the proposed JSON changes yourself. Use actual Word (`.docx`) and PDF files for documents, Word (`.docx`) files for meeting transcripts, and Markdown for agendas, email threads, and chats, as required by the prompt.
 4. Review the generated files and transcript structure against the prompt. Check that `Content/content.json` is valid JSON, references the actual files using repository-relative paths, and uses the configured demo users and consistent dates in the past.
 5. Run the installer again (see [Instructions](#instructions)).
 
@@ -282,7 +315,8 @@ For the default `Configuration/config.json`, these locations are unchanged and g
 - `Installation/.certs/`: the certificate.
 - `Logs/TapLog-YYYYMMDDXX.md` (one file per run of `IssueTemporaryAccessPass.ps1`): the inputs, actions, and the Temporary Access Pass codes in plain text, so store or delete it securely.
 - `Logs/InstallLog-YYYYMMDDXX.md` and `Logs/CleanUpLog-YYYYMMDDXX.md` (one file per run): a run summary, your inputs, and the actions taken for all selected Microsoft 365 and Dynamics operations. The install log also lists the demo user passwords in plain text, so store or delete it securely.
-- `Installation/.state/imported-posts.json`: the record of meeting posts already imported into each channel.
+- `Installation/.state/imported-posts.json`: the record of conversations and meeting posts already imported into each channel.
+- `Installation/.state/personal-content.json`: the one-on-one, group, and meeting companion chats the installer created (with the conversations imported into each) and the meetings it created on organizers' calendars. Re-runs use it to avoid duplicates and cleanup uses it to delete them.
 - `Logs/InstallLog.md` and `Logs/CleanUpLog.md`: a run summary, your inputs, and the actions taken for all selected Microsoft 365 and Dynamics operations. The install log also lists the demo user passwords in plain text, so store or delete it securely.
 
 Alternative configurations use the following directory beside the selected JSON file:
@@ -292,6 +326,7 @@ Generated/
 ├── content.custom.json
 ├── users.custom.json
 ├── .state/imported-posts.json
+├── .state/personal-content.json
 ├── .certs/
 └── Logs/
     ├── InstallLog.md
@@ -304,7 +339,7 @@ Generated/
 Run `./CleanUp.ps1` to selectively remove what the installer created, including Dynamics 365 data. Pass `-Config <path>` to use an alternative configuration and its generated files. It is always interactive and requires PowerShell 7.4 or later and an existing app registration with the required permissions and admin consent already granted. It prompts for the tenant prefix and client ID, using the selected configuration values as defaults. Use `InstallWorkIQStarterPack.ps1` to create or configure the app registration before cleanup if needed.
 
 It asks which operations to perform:
-- **Microsoft 365 cleanup:** remove imported emails, delete the Teams in `content.json` with their M365 groups and sites and purge them from the recycle bins, delete and purge the built-in demo users, and delete the generated custom files. This includes the Sales Team site. Real users are not deleted, and the Entra security groups described in [Overview](#overview) are retained.
+- **Microsoft 365 cleanup:** delete the imported one-on-one, group, and meeting companion chats and the meetings on organizers' calendars (recorded in `personal-content.json`), delete and purge the shared mailboxes (signing in to Exchange Online), remove imported emails, delete the Teams in `content.json` with their M365 groups and sites and purge them from the recycle bins, delete and purge the built-in demo users, and delete the generated custom files. This includes the Sales Team site. Real users are not deleted, and the Entra security groups described in [Overview](#overview) are retained.
 - **Sales & Customer Service cleanup:** delete the demo records identified in `Content/contentDynamics.json`, including field engagements, emails, cases, invoices, orders, quotes, opportunities, product catalog records, leads, and accounts. You can also choose to uninstall the Caldova Field Engagement managed solution, which removes its custom table, app, and any remaining field engagement records.
 - **Finance and Operations cleanup:** delete the demo sales orders and their lines, customers in the configured legal entity, and shared products. Shared products apply across companies. F&O users and their **Sales Clerk** role assignments are retained.
 - **Dynamics SharePoint cleanup:** remove the uploaded account folders and their contents from the Sales & Customer Service SharePoint integration.

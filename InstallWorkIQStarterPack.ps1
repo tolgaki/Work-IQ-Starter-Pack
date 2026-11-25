@@ -111,19 +111,24 @@ try {
 
     # Persisted so the email import step can be gated on it later. Demo users always get emails.
     $provisionEmails = $true
+    # One-on-one/group chats, meeting companion chats and meetings on the users' own calendars.
+    $provisionChatsAndMeetings = $true
     $realUserUpns = $null
     if (-not $provisionDemoUsers) {
         if ($UseConfig) {
             $provisionEmails = [bool]$config.Settings.ProvisionUserEmails
+            $provisionChatsAndMeetings = $config.Settings.ProvisionUserChatsAndMeetings -ne $false
         }
         else {
             Write-Host ""
-            Write-Host "NOTICE: This starter pack will provision emails in the users' inboxes." -ForegroundColor Yellow
+            Write-Host "NOTICE: This starter pack will provision emails in the users' mailboxes, and chats and meetings for the users." -ForegroundColor Yellow
             Write-Host "        It should NOT be used in a production tenant." -ForegroundColor Yellow
             Write-Host ""
             $provisionEmails = Read-YesNo "Do you want to provision emails in the users' inboxes?" -Default $false
+            $provisionChatsAndMeetings = Read-YesNo "Do you want to provision one-on-one and group chats and calendar meetings for these users?" -Default $false
         }
         Write-InstallLogInput -Prompt "Provision emails in the users' inboxes?" -Response $(if ($provisionEmails) { "Yes" } else { "No" })
+        Write-InstallLogInput -Prompt "Provision one-on-one and group chats and calendar meetings?" -Response $(if ($provisionChatsAndMeetings) { "Yes" } else { "No" })
 
         $demoRoles = @(
             @{ Label = "Marketing user"; Index = 0 },
@@ -174,6 +179,10 @@ try {
 
     # Add-Member -Force so configs that predate this setting still work.
     $config.Settings | Add-Member -NotePropertyName ProvisionUserEmails -NotePropertyValue $provisionEmails -Force
+    $config.Settings | Add-Member -NotePropertyName ProvisionUserChatsAndMeetings -NotePropertyValue $provisionChatsAndMeetings -Force
+    # Shared mailboxes hold email, so they follow the email choice unless explicitly turned off.
+    $provisionSharedMailboxes = $provisionEmails -and ($config.Settings.ProvisionSharedMailboxes -ne $false)
+    $config.Settings | Add-Member -NotePropertyName ProvisionSharedMailboxes -NotePropertyValue ($config.Settings.ProvisionSharedMailboxes -ne $false) -Force
     $config | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $configPath
 
     $installM365Content = if ($UseConfig) { [bool]$config.Settings.InstallM365Content } else { Read-YesNo "Do you want to install the M365 WorkIQ Starter Pack Content?" -Default $true }
@@ -398,6 +407,8 @@ try {
         . (Join-Path -Path $PSScriptRoot -ChildPath "Installation/Services/ContentService.ps1") -ImportedPostsPath $configurationPaths.ImportedPostsPath
         . (Join-Path -Path $PSScriptRoot -ChildPath "Installation/Services/EmailService.ps1")
         . (Join-Path -Path $PSScriptRoot -ChildPath "Installation/Services/MeetingService.ps1")
+        . (Join-Path -Path $PSScriptRoot -ChildPath "Installation/Services/ChatService.ps1") -PersonalContentStatePath $configurationPaths.PersonalContentStatePath
+        . (Join-Path -Path $PSScriptRoot -ChildPath "Installation/Services/SharedMailboxService.ps1")
 
 
         # Teams chat history import uses Microsoft Graph's message migration API - need a seprate connection specifically for migration using a cert.
@@ -419,6 +430,50 @@ try {
         # documents, lists/libraries, chats and emails before moving on to the next.
         $contentConfig = Get-Content -LiteralPath $activeContentPath -Raw | ConvertFrom-Json
         $runJitter = [TimeSpan]::FromMilliseconds((Get-Date).Second * 1000 + (Get-Date).Millisecond)
+
+        # Check the content before anything is created, so a bad entry can't leave a half-provisioned site.
+        $contentProblems = @(Test-StarterPackContent -ContentConfig $contentConfig -Settings $provisioningSettings)
+        if ($contentProblems.Count -gt 0) {
+            foreach ($problem in $contentProblems) { Write-InstallLogAction -Message $problem -Level Error }
+            throw "The content file '$activeContentPath' has $($contentProblems.Count) problem(s); see the messages above."
+        }
+
+        $hasSharedMailboxes = @($contentConfig.Sites | ForEach-Object { $_.Content.SharedMailboxes } | Where-Object { $_ }).Count -gt 0
+        if ($provisionSharedMailboxes -and $hasSharedMailboxes) {
+            Connect-WorkIQExchangeOnline -TenantPrefix $config.Settings.TenantPrefix
+        }
+
+        # Everything a site gets after its team exists: documents, lists, meetings, channel threads, chats and mail.
+        function Add-SiteCollaborationContent {
+            param([Parameter(Mandatory = $true)]$Site)
+
+            Import-SiteDocuments -Site $Site -Config $config
+            Add-SiteListsAndLibraries -Site $Site -Config $config
+            # The meeting posts are imported with the chats: a channel can only be migrated once.
+            $meetingContent = Add-TeamMeetings -Site $Site -Config $config -Settings $provisioningSettings -DemoUsers $settings.Users `
+                -MigrationHeaders $migrationHeaders -UsePersonalCalendars $provisionChatsAndMeetings
+            Add-TeamsChatMessages -Site $Site -Settings $provisioningSettings -MigrationHeaders $migrationHeaders -RunJitter $runJitter `
+                -ExtraMessages $meetingContent.ChannelPosts -ExtraChats $meetingContent.CompanionChats -IncludePersonalChats $provisionChatsAndMeetings
+            if ($config.Settings.ProvisionUserEmails) {
+                $emailSite = $Site
+                if (@($Site.Content.SharedMailboxes | Where-Object { $_ }).Count -gt 0) {
+                    $sharedReady = $provisionSharedMailboxes -and (Add-SharedMailboxes -Site $Site -MailHeaders $migrationHeaders)
+                    if (-not $sharedReady) {
+                        # Without its shared mailboxes, leave out the threads that are addressed to or from them.
+                        $sharedNames = @($Site.Content.SharedMailboxes | ForEach-Object { $_.DisplayName })
+                        $keptThreads = @($Site.Content.EmailThreads | Where-Object {
+                                $threadText = Get-Content -LiteralPath (Join-Path $PSScriptRoot $_.Path) -Raw
+                                -not @($sharedNames | Where-Object { $threadText.Contains($_) }).Count
+                            })
+                        Write-InstallLogAction -Message "Skipping $(@($Site.Content.EmailThreads).Count - $keptThreads.Count) shared mailbox email thread(s) for site '$($Site.URL)'." -Level Warning
+                        $emailSite = $Site.PSObject.Copy()
+                        $emailSite.Content = $Site.Content.PSObject.Copy()
+                        $emailSite.Content.EmailThreads = $keptThreads
+                    }
+                }
+                Import-UserEmails -Site $emailSite -ContentConfig $contentConfig -ContentPath $activeContentPath -Settings $provisioningSettings -DemoUsers $settings.Users -MailHeaders $migrationHeaders
+            }
+        }
 
         # The same certificate token carries Mail.ReadWrite, so it also serves the inbox import.
         # $settings.Users are always the demo personas the email markdown is written with.
@@ -450,14 +505,7 @@ try {
                         continue
                     }
 
-                    Import-SiteDocuments -Site $site -Config $config
-                    Add-SiteListsAndLibraries -Site $site -Config $config
-                    # The meeting posts are imported with the chats: a channel can only be migrated once.
-                    $meetingMessages = Add-TeamMeetings -Site $site -Config $config -Settings $provisioningSettings -DemoUsers $settings.Users
-                    Add-TeamsChatMessages -Site $site -Settings $provisioningSettings -MigrationHeaders $migrationHeaders -RunJitter $runJitter -ExtraMessages $meetingMessages
-                    if ($config.Settings.ProvisionUserEmails) {
-                        Import-UserEmails -Site $site -ContentConfig $contentConfig -ContentPath $activeContentPath -Settings $provisioningSettings -DemoUsers $settings.Users -MailHeaders $migrationHeaders
-                    }
+                    Add-SiteCollaborationContent -Site $site
                 }
             }
         }
@@ -475,14 +523,7 @@ try {
                     continue
                 }
 
-                Import-SiteDocuments -Site $site -Config $config
-                Add-SiteListsAndLibraries -Site $site -Config $config
-                # The meeting posts are imported with the chats: a channel can only be migrated once.
-                $meetingMessages = Add-TeamMeetings -Site $site -Config $config -Settings $provisioningSettings -DemoUsers $settings.Users
-                Add-TeamsChatMessages -Site $site -Settings $provisioningSettings -MigrationHeaders $migrationHeaders -RunJitter $runJitter -ExtraMessages $meetingMessages
-                if ($config.Settings.ProvisionUserEmails) {
-                    Import-UserEmails -Site $site -ContentConfig $contentConfig -ContentPath $activeContentPath -Settings $provisioningSettings -DemoUsers $settings.Users -MailHeaders $migrationHeaders
-                }
+                Add-SiteCollaborationContent -Site $site
             }
         
 

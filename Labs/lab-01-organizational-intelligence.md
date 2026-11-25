@@ -44,6 +44,24 @@ You do not need Dynamics 365 for this lab.
 
 **Expected observation:** The shipped acceleration email thread ends with agreement to hold the existing launch date. Commercial enthusiasm is not, on its own, evidence that acceleration was approved. If the response suggests otherwise, compare it with the later replies and record the discrepancy. Meeting evidence may be retrieved from the provisioned Word transcript documents rather than a live meeting recording.
 
+## Exercise 3 (optional): Explore every surface
+
+Besides documents, email, and the Launch Readiness channel, the Starter Pack provisions one-on-one and group chats, threads in the **Regulatory** channel, a companion chat for each meeting, and the **Caldova Launch Office** shared mailbox. Each prompt below can be answered only from one of those places.
+
+1. Stay signed in as Serena. She is a member of every conversation below and has Full Access to Caldova Launch Office.
+2. In Copilot Chat, submit each prompt in a new conversation.
+3. Compare the answer with the expected evidence, and open the citation to confirm it comes from the listed source.
+
+| Prompt | Where the answer is | Expected evidence |
+|---|---|---|
+| `What compliance reference did Cassandra give the ALLER payer deck, and what did she make me change before approving it?` | One-on-one chat **Payer Collateral Compliance Check** (Serena and Cassandra) | Approved under `MLR-ALL-0412`, to be quoted on the cover of anything printed. The slide 7 claim that ALLER-20 means fewer injections per season was replaced with the dosing schedule wording from section 3 of the package insert. |
+| `How many accounts did Babak base the upper end of the ALLER first-quarter forecast on, and why did he stop updating the count?` | Group chat **ALLER Pricing and Forecast Sync** (Serena, Babak, David) | Nine accounts: three top accounts, including Meridian, and six mid-sized integrated delivery networks. Babak froze the count at nine so the checkpoint deck and the report tell the same story. The base case uses only the three top accounts. |
+| `What's the archive reference for the regulator's written acceptance of the ALLER-20 dosing language?` | **Regulatory** channel thread **Written Acceptance of ALLER-20 Dosing Language** | `CAL-REG-ALLER-2026-031`. The acceptance arrived through Signal Ridge with no conditions attached. |
+| `When is David's field launch kickoff call for ALLER?` | Group chat **Meeting chat: Executive Launch Checkpoint** | Monday, October 5 at 8:00, so every rep hears the confirmed November 3 launch date and the final collateral together. |
+| `How many ALLER field kits did we order from Brightline, and when do they arrive?` | Caldova Launch Office thread **ALLER field kits - print approval and delivery schedule** | 1,800 kits: 1,650 for the field plus 150 held at the Launch Office for new hires and replacements. Delivery to the regional offices on Friday, October 9, with final artwork due by October 1. |
+
+**Expected observation:** Each answer cites a chat, a channel thread, a meeting chat, or the shared mailbox, not a document. The meeting chat is a group chat named "Meeting chat: Executive Launch Checkpoint"; the chat inside the calendar event is empty. If Copilot doesn't find the shared mailbox thread, open **Caldova Launch Office** in Outlook to confirm the thread is there, and record that Copilot did not search the shared mailbox in your tenant.
+
 ## Congratulations!
 
 You have explored organizational knowledge directly in Copilot Chat. You can attempt any other lab independently after completing its own prerequisites.

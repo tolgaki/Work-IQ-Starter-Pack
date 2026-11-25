@@ -24,6 +24,7 @@ function Get-WorkIQConfigurationPaths {
         $customUsersPath = Join-Path $RepositoryRoot 'Configuration/users.custom.json'
         $certificateDirectory = Join-Path $RepositoryRoot 'Installation/.certs'
         $importedPostsPath = Join-Path $RepositoryRoot 'Installation/.state/imported-posts.json'
+        $personalContentStatePath = Join-Path $RepositoryRoot 'Installation/.state/personal-content.json'
         $logDirectory = Join-Path $RepositoryRoot 'Logs'
     }
     else {
@@ -32,6 +33,7 @@ function Get-WorkIQConfigurationPaths {
         $customUsersPath = Join-Path $generatedRoot 'users.custom.json'
         $certificateDirectory = Join-Path $generatedRoot '.certs'
         $importedPostsPath = Join-Path $generatedRoot '.state/imported-posts.json'
+        $personalContentStatePath = Join-Path $generatedRoot '.state/personal-content.json'
         $logDirectory = Join-Path $generatedRoot 'Logs'
     }
     Write-Host -Message "Certificate directory: $certificateDirectory., Certificate path: $(Join-Path $certificateDirectory 'teams-chat-migration.pfx')"
@@ -43,6 +45,7 @@ function Get-WorkIQConfigurationPaths {
         CertificateDirectory = $certificateDirectory
         CertificatePath = Join-Path $certificateDirectory 'teams-chat-migration.pfx'
         ImportedPostsPath = $importedPostsPath
+        PersonalContentStatePath = $personalContentStatePath
         LogDirectory = $logDirectory
     }
 }

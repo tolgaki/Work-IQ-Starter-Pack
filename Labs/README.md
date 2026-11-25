@@ -61,7 +61,12 @@ The demo narrative originally describes a sourcing manager and an example health
    | 3 | Procurement Team | `/sites/Procurement-Team` | Capacity Planning |
    | 4 | Sales Team | `/sites/Sales-Team` | Dynamics - D365 - Sales Hub |
 
-3. Open a relevant document and email before querying an agent. The imported "chats" appear as channel discussions, not as one-to-one Teams chats. Meeting transcripts are stored as Word documents; they are not recordings of real meetings you attended.
+3. Open a relevant document and email before querying an agent. Know where each kind of provisioned conversation appears:
+   - **Channel threads:** the original discussions, such as **Launch War Room**, are threads with replies in the team's main channel. Each team also has a second channel (**Regulatory**, **Supplier Payments**, **Supplier Escalations**, or **Key Accounts**) with more threads. Every team member can see them.
+   - **One-on-one and group chats:** these are real Teams chats, visible only to the people in them. Sign in as one of the members to see them, or to have Copilot find them.
+   - **Meetings:** each meeting is a past Teams meeting on the organizer's and attendees' calendars, with the agenda in the invitation. The discussion before, during, and after it is in a group chat named **Meeting chat: <meeting title>**. The real meeting chat is empty, because Microsoft Graph cannot import messages into it.
+   - **Transcripts:** meeting transcripts are Word documents in the channel's **Meeting Transcripts** folder, linked from the invitation, the channel, and the meeting chat. They are not recordings or Teams transcripts of meetings that actually took place, so there is no meeting recap.
+   - **Shared mailboxes:** each team has a shared mailbox (**Caldova Launch Office**, **Caldova Accounts Payable**, **Caldova Procurement Desk**, or **Caldova Sales Support**) that appears automatically in Outlook for the people with Full Access. Its threads with external suppliers and customers are delivered to the shared mailbox, and to a user's own inbox only when that user is addressed directly.
 4. Allow newly provisioned content to become searchable. No fixed indexing delay is guaranteed.
 5. Verify the product access required for your chosen lab:
    - **Lab 1:** Microsoft 365 Copilot Chat with access to organizational work data; no Copilot Studio maker access required.

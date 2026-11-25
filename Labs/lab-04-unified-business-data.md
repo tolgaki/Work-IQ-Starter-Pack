@@ -69,6 +69,24 @@ If F&O is not installed or exposed through Work IQ, you can complete a clearly l
 3. Compare the agent's case status with the app. A reassuring email does not automatically close an in-progress case.
 4. Verify the field engagement is linked to the selected account, not merely a similarly named customer.
 
+## Exercise 4 (optional): Explore every surface
+
+The account story also has context outside Dynamics, the documents, and the Sales Hub channel: one-on-one and group chats, threads in the **Key Accounts** channel, companion chats for the **Meridian Health Alliance Account Review** and **Q4 Pipeline and Renewal Review** meetings, and the **Caldova Sales Support** shared mailbox. Each prompt below can be answered only from one of those places.
+
+1. Sign in to [Microsoft 365 Copilot Chat](https://copilot.cloud.microsoft/chat) as David. He is a member of every conversation below and has Full Access to Caldova Sales Support.
+2. Submit each prompt in a new conversation. You can also ask **Caldova Account Intelligence** in **Preview**.
+3. Compare the answer with the expected evidence, and open the citation to confirm it comes from the listed source.
+
+| Prompt | Where the answer is | Expected evidence |
+|---|---|---|
+| `What compliance reference did Cassandra give for the Cedar Valley packaging documentation, and which leaflet revision is approved?` | One-on-one chat between Cassandra and David | Approved under `CMP-2026-118`. Leaflet Rev 3 is correct; Rev 2 is withdrawn and must not be sent to a customer. The request is case `CAL-CASE-004`. |
+| `Why hasn't Finance sent a payment reminder on Meridian's CAL-INV-006, and what are we waiting for?` | Group chat **Meridian Billing and Delivery** (David, Babak, Charlotte) | Babak is holding the reminder on `CAL-INV-006` (23,850) until Valence Cold Chain Logistics uploads proof of delivery `VCL-POD-48213` for the final two pallets, promised by 2 October. `CAL-INV-001` stays on the normal schedule. |
+| `When is the Northbridge discovery call, and who from Northbridge asked to join it?` | **Key Accounts** channel thread **Q4 key account priorities** | Proposed for 8 October. Hannah Evans asked that it include Northbridge's clinical operations team, not only procurement. It runs as the ALLER-INJ product demonstration already logged for Priya Patel. |
+| `What deadline does Pinecrest have for ALLER-10 evaluation packs, and why?` | Group chat **Meeting chat: Q4 Pipeline and Renewal Review** | Packs on site by 29 October, because Pinecrest's pharmacy and therapeutics committee meets on 5 November and Sofia Morgan wants clinicians to try them first. David asked Babak to land the Pinecrest quote before that date. |
+| `Why did Northbridge receive three shippers for the ALLER-INJ line, and what lot was it?` | Caldova Sales Support thread **ALLER-INJ delivery confirmation - CAL-ORD-003** | The 20 ALLER-INJ packs on `CAL-ORD-003` were split across three insulated shippers because the seasonal cold-pack configuration takes more space. All three carry lot `AINJ-2607-B`; nothing is missing. |
+
+**Expected observation:** Each answer cites a chat, a channel thread, a meeting chat, or the shared mailbox, not a Dynamics record or document. These facts add context only: they don't change any record status checked in Exercise 1. The meeting chat is a group chat named "Meeting chat: Q4 Pipeline and Renewal Review"; the chat inside the calendar event is empty. If Copilot doesn't find the shared mailbox thread, open **Caldova Sales Support** in Outlook to confirm the thread is there, and record that Copilot did not search the shared mailbox in your tenant.
+
 ## Product references
 
 - [Work IQ in Copilot Studio: configure workloads, enable preview workloads, and test your agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq)
