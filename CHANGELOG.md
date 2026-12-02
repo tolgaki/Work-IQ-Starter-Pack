@@ -14,6 +14,9 @@
 - New settings `ProvisionUserChatsAndMeetings` and `ProvisionSharedMailboxes`, and a prompt for chats and meetings when using your own users.
 - New application permissions `Chat.Create`, `Calendars.ReadWrite` and `Chat.ManageDeletion.All`; new dependency on the `ExchangeOnlineManagement` module.
 
+- **macOS and Linux support.** `setup.sh` checks for PowerShell 7.4+, offers to install it (Homebrew, Microsoft's Linux package repository, or snap), and runs the install, cleanup or TAP script. Browser sign-in opens the browser with `open`/`xdg-open`/`wslview` and prints the URL (with an SSH port-forwarding hint) when no browser is available.
+
 ### Changed
+- Dataverse user synchronization calls the Power Platform admin API (`addUser`) directly instead of the Windows-only `Microsoft.PowerApps.Administration.PowerShell` module.
 - Cleanup deletes the imported chats, organizer meetings and shared mailboxes.
 - The installer records every imported channel conversation (not only meeting posts), so new threads can be added to an already-imported channel on a re-run.

@@ -31,9 +31,8 @@ The pack has one installer and one cleanup script. Both handle Microsoft 365 and
 - Dynamics 365 Sales, Customer Service, and Finance and Operations data plus a custom Power App with persistence storage on Microsoft Dataverse
 
 ## Requirements
-- PowerShell 7.4.0 or later ([install](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)). It is available for Windows, Linux and Mac.
+- PowerShell 7.4.0 or later ([install](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)) on Windows, macOS, or Linux. On macOS and Linux, `./setup.sh` checks for it and offers to install it (see [Running on macOS and Linux](#running-on-macos-and-linux)).
 - The `PnP.PowerShell` module. The installer installs it for the current user if it is missing. It is required to have version 3.4.1 or later.
-- The `Microsoft.PowerApps.Administration.PowerShell` module, used for Dynamics provisioning. It is installed for the current user if it is missing.
 - The `ExchangeOnlineManagement` module, used to create shared mailboxes (Microsoft Graph cannot create them). It is installed for the current user if it is missing, and the installer asks you to sign in to Exchange Online.
 - The Work IQ service principal (app ID `fdcc1f02-fc51-4226-8753-f668596af7f7`) gets enabled in the course of the set up in case it is missing. It is required for this demo.
 - A **Global Administrator** account (see [Permissions](#permissions)).
@@ -229,8 +228,25 @@ The app registration needs the permissions below. They are defined in [Configura
 #### Certificate
 The application permissions are used with certificate authentication. The installer generates a self-signed certificate (valid for 2 years) in `Installation/.certs/` for the default configuration, or `Generated/.certs/` beside an alternative configuration, and registers the public key on the app registration. The `.pfx` contains a private key. These generated folders are git-ignored within this repository; do not commit or share them.
 
+## Running on macOS and Linux
+The installer, cleanup, and Temporary Access Pass scripts run on Windows, macOS, and Linux with PowerShell 7.4 or later. On macOS and Linux, use the launcher in the repository root:
+
+```bash
+./setup.sh                              # install (InstallWorkIQStarterPack.ps1)
+./setup.sh install -Config ~/tenants/contoso.json
+./setup.sh cleanup                      # CleanUp.ps1
+./setup.sh tap                          # IssueTemporaryAccessPass.ps1
+```
+
+`setup.sh` checks for PowerShell 7.4 or later and, if it is missing or older, offers to install it: with Homebrew on macOS, and from Microsoft's package repository on Ubuntu, Debian, RHEL, Fedora, CentOS, Rocky, and AlmaLinux (other distributions use `snap` when available). Installing on Linux uses `sudo`. It then runs the selected script and passes on any arguments. You can also run the scripts directly with `pwsh ./InstallWorkIQStarterPack.ps1`.
+
+Notes:
+- **Sign-in needs a browser on the same machine.** The scripts sign in through the default browser and receive the result on a local (`localhost`) port. Run them from a desktop session; on Linux they use `xdg-open` (or `wslview` under WSL). If no browser can be opened, the installer's own sign-ins print the URL and the `ssh -L` port-forwarding command to complete sign-in from another machine. The PnP PowerShell and Exchange Online sign-ins open their own browser windows, so fully headless servers are not supported.
+- **Dataverse user synchronization** calls the Power Platform admin API directly instead of the Windows-only `Microsoft.PowerApps.Administration.PowerShell` module, so it works on every platform. It asks for one more browser sign-in (Azure PowerShell's public client, as the module did) and needs no extra app registration permission.
+- **File names are case-sensitive on Linux.** Keep paths in `content.json` exactly as the files are named.
+
 ## Instructions
-1. Run `./InstallWorkIQStarterPack.ps1`.
+1. Run `./InstallWorkIQStarterPack.ps1` (on macOS or Linux you can run `./setup.sh` instead, see [Running on macOS and Linux](#running-on-macos-and-linux)).
 2. Answer the prompts: tenant prefix, demo or real users, content packs (Microsoft 365, Dynamics 365 Sales & Customer Service, and/or Finance and Operations), environment URLs where applicable, and the app registration. For Sales & Customer Service, you can choose to create a new Dataverse environment instead. If you do not already have an app registration with the required permissions above, answer "no" and the installer creates one.
 3. Sign in through the browser when asked, using a Global Administrator account (see [Permissions](#permissions)). Sign-in can occur at several steps.
 4. Wait for the installer to finish all selected Microsoft 365 and Dynamics operations. Answer any applicable environment creation, F&O setup, and optional Dynamics SharePoint document prompts. Some steps wait for Microsoft 365 to catch up (team and site provisioning, mailbox creation for photos and email, and consent and certificate propagation, which can take a few minutes).

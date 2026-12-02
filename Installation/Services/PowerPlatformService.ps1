@@ -1,7 +1,5 @@
 ﻿param([scriptblock]$AccessTokenProvider)
 
-# Authorization is shared by all synchronization requests in this service run.
-$script:powerPlatformSyncSessionReady = $false
 
 function Show-DynamicsEnvironmentSecurityGroup {
     param([Parameter(Mandatory = $true)]$Config)
@@ -85,7 +83,7 @@ function Initialize-PowerPlatformUsers {
             $dvHeaders = @{Authorization="Bearer $token";Accept='application/json'}
             $response = Invoke-RestMethod -Uri $systemUserUrl -Headers $dvHeaders -Method Get -ErrorAction Stop
             if (-not @($response.value).Count) {
-                Sync-PowerPlatformUser -UserObjectId $userId -EnvironmentId $Environment.EnvironmentId | Out-Null
+                Sync-PowerPlatformUser -UserObjectId $userId -EnvironmentId $Environment.EnvironmentId -Tenant "$($Config.Settings.TenantPrefix).onmicrosoft.com" | Out-Null
                 for ($attempt=1; $attempt -le 31; $attempt++) {
                     $response = Invoke-RestMethod -Uri $systemUserUrl -Headers $dvHeaders -Method Get -ErrorAction Stop
                     if (@($response.value).Count) { break }
@@ -171,31 +169,38 @@ function Test-GlobalAdminPreRequisite {
     return $retVal
 }
 
-function Connect-PowerPlatformUserSynchronization {
-    param([Parameter(Mandatory = $true)][string]$EnvironmentId)
-    if ($script:powerPlatformSyncSessionReady) { return }
-    $moduleName = 'Microsoft.PowerApps.Administration.PowerShell'
-    $minimumVersion = [version]'2.0.214'
-    Write-InstallLogAction -Message "Checking for module $moduleName..."
-    if (-not (Get-Module -ListAvailable -Name $moduleName | Where-Object { $_.Version -ge $minimumVersion })) {
-        Write-InstallLogAction -Message "Installing Power Platform administration module version $minimumVersion or later for browser authentication. Downloading dependencies may take a few minutes..."
-        Write-Progress -Activity 'Installing Power Platform administration module' -Status 'Downloading and installing from PSGallery'
-        try {
-            if (-not (Get-Command Install-Module -ErrorAction SilentlyContinue)) { throw 'Install-Module is unavailable. Install PowerShellGet and try again.' }
-            Install-Module -Name $moduleName -MinimumVersion $minimumVersion -Repository PSGallery -Scope CurrentUser -Force -AllowClobber -ErrorAction Stop
-            if (-not (Get-Module -ListAvailable -Name $moduleName | Where-Object { $_.Version -ge $minimumVersion })) { throw 'Installation finished, but a browser-compatible module version could not be found.' }
-            Write-InstallLogAction -Message 'Power Platform administration module installed.' -Level Success
-        }
-        catch { throw "Unable to install $moduleName. User synchronization has not started: $($_.Exception.Message)" }
-        finally { Write-Progress -Activity 'Installing Power Platform administration module' -Completed }
+# User synchronization calls the Power Platform admin (BAP) API directly - the same request the Windows-only
+# Microsoft.PowerApps.Administration.PowerShell module (Add-AdminPowerAppsSyncUser) makes - so it also works on
+# macOS and Linux. Like that module, it signs in through the browser with the Azure PowerShell public client,
+# which is pre-authorized for the PowerApps service, so the app registration needs no extra permission.
+$script:powerPlatformSyncClientId = [guid]'1950a258-227b-4e31-a9cf-717495945fc2'
+$script:powerPlatformSyncScope = 'https://service.powerapps.com//.default offline_access'
+$script:powerPlatformSyncToken = $null
+
+function Get-PowerPlatformUserSynchronizationToken {
+    param([Parameter(Mandatory = $true)][string]$Tenant)
+    $session = $script:powerPlatformSyncToken
+    if ($session -and $session.Expires -gt [DateTime]::UtcNow) { return $session.AccessToken }
+    if ($session -and $session.RefreshToken) {
+        $response = Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline.com/$Tenant/oauth2/v2.0/token" -Body @{
+            client_id = $script:powerPlatformSyncClientId.ToString()
+            grant_type = 'refresh_token'
+            refresh_token = $session.RefreshToken
+            scope = $script:powerPlatformSyncScope
+        } -ErrorAction Stop
     }
-    else { Write-InstallLogAction -Message 'Power Platform administration module is already installed.' }
-    Write-InstallLogAction -Message "Loading module $moduleName..."
-    Import-Module $moduleName -MinimumVersion $minimumVersion -Global -Force -ErrorAction Stop
-    Write-InstallLogAction -Message "Sign in through your browser as an administrator for environment '$EnvironmentId'..."
-    Add-PowerAppsAccount -Endpoint prod -UseSystemBrowser $true -ErrorAction Stop | Out-Null
-    $script:powerPlatformSyncSessionReady = $true
-    Write-InstallLogAction -Message 'Power Platform authorization completed. Reusing this session for all User synchronization requests.' -Level Success
+    else {
+        Write-InstallLogAction -Message "Sign in through your browser as an administrator to synchronize users into Dataverse..."
+        $response = Get-AppRegBrowserAccessToken -Tenant $Tenant -AuthenticationClientId $script:powerPlatformSyncClientId -Scope $script:powerPlatformSyncScope -ReturnTokenResponse
+        Write-InstallLogAction -Message 'Power Platform authorization completed. Reusing this session for all User synchronization requests.' -Level Success
+    }
+    if (-not $response.access_token) { throw 'Power Platform sign-in did not return an access token.' }
+    $script:powerPlatformSyncToken = [PSCustomObject]@{
+        AccessToken = $response.access_token
+        RefreshToken = $(if ($response.refresh_token) { $response.refresh_token } elseif ($session) { $session.RefreshToken } else { $null })
+        Expires = [DateTime]::UtcNow.AddSeconds([Math]::Max(0, [int]$response.expires_in - 120))
+    }
+    return $script:powerPlatformSyncToken.AccessToken
 }
 
 function Sync-PowerPlatformUser {
@@ -207,34 +212,27 @@ function Sync-PowerPlatformUser {
     .PARAMETER EnvironmentId
     Power Platform environment ID, not the organization ID or URL.
     .EXAMPLE
-    Sync-PowerPlatformUser -UserObjectId '24a5b286-2abe-46b4-9ba5-9de73169ab9c' -EnvironmentId '5e96694f-e031-e8fa-8164-e9ba17d6175b'
+    Sync-PowerPlatformUser -UserObjectId '24a5b286-2abe-46b4-9ba5-9de73169ab9c' -EnvironmentId '5e96694f-e031-e8fa-8164-e9ba17d6175b' -Tenant 'contoso.onmicrosoft.com'
     #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)][guid]$UserObjectId,
-        [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$EnvironmentId
+        [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$EnvironmentId,
+        # Tenant domain, e.g. contoso.onmicrosoft.com.
+        [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Tenant
     )
     if ($UserObjectId -eq [guid]::Empty) { throw 'UserObjectId must not be an empty GUID.' }
     $EnvironmentId = $EnvironmentId.Trim()
     if ($EnvironmentId -notmatch '^(?i:Default-)?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$') {
         throw 'EnvironmentId must be a Power Platform environment GUID or Default-<tenant GUID>.'
     }
-    Connect-PowerPlatformUserSynchronization -EnvironmentId $EnvironmentId
     Write-InstallLogAction -Message "Requesting synchronization of Entra user '$UserObjectId' into environment '$EnvironmentId'..."
     for ($syncAttempt=1; $syncAttempt -le 31; $syncAttempt++) {
         $result = $null
         try {
-            $result = Add-AdminPowerAppsSyncUser -EnvironmentName $EnvironmentId -PrincipalObjectId $UserObjectId.ToString() -ErrorAction Stop
-    # Some module versions return HTTP error objects without throwing.
-    foreach ($item in @($result)) {
-        if ($null -ne $item -and $null -ne $item.PSObject.Properties['Code']) {
-            $httpCode = 0
-            if ([int]::TryParse([string]$item.Code, [ref]$httpCode) -and $httpCode -ge 400) {
-                # Never serialize the whole response: it can contain Authorization headers.
-                throw "User synchronization failed (HTTP $httpCode): $($item.Error.code) $($item.Error.message)"
-            }
-        }
-    }
+            $syncUri = "https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments/$([Uri]::EscapeDataString($EnvironmentId))/addUser?api-version=2021-04-01"
+            $syncHeaders = @{ Authorization = "Bearer $(Get-PowerPlatformUserSynchronizationToken -Tenant $Tenant)"; Accept = 'application/json' }
+            $result = Invoke-RestMethod -Uri $syncUri -Method Post -Headers $syncHeaders -ContentType 'application/json' -Body (@{ objectId = $UserObjectId.ToString() } | ConvertTo-Json) -ErrorAction Stop
             break
         }
         catch {

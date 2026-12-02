@@ -3,6 +3,51 @@ $WorkIQAppRegistrationPermissions = (Get-Content -Path $WorkIQSettingsPath -Raw 
 $WorkIQGraphDelegatePermissions = @($WorkIQAppRegistrationPermissions.GraphDelegate)
 $WorkIQGraphApplicationPermissions = @($WorkIQAppRegistrationPermissions.GraphApplication)
 
+function Open-WorkIQBrowser {
+    <#
+    Opens a URL in the default browser on Windows, macOS and Linux. When no browser can be started (for example
+    Linux over SSH), prints the URL so it can be opened on another machine; the sign-in redirect still has to
+    reach this machine's loopback port, which works with SSH port forwarding (ssh -L <port>:localhost:<port>).
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Url,
+        [int]$RedirectPort
+    )
+
+    $opened = $false
+    try {
+        if ($IsMacOS) {
+            & open $Url 2>$null
+            $opened = $LASTEXITCODE -eq 0
+        }
+        elseif ($IsLinux) {
+            $hasDisplay = $env:DISPLAY -or $env:WAYLAND_DISPLAY
+            foreach ($opener in @('xdg-open', 'wslview', 'sensible-browser')) {
+                if ($hasDisplay -or $opener -eq 'wslview') {
+                    if (Get-Command $opener -ErrorAction SilentlyContinue) {
+                        Start-Process -FilePath $opener -ArgumentList "`"$Url`"" -ErrorAction Stop
+                        $opened = $true
+                        break
+                    }
+                }
+            }
+        }
+        else {
+            Start-Process -FilePath $Url -ErrorAction Stop
+            $opened = $true
+        }
+    }
+    catch { $opened = $false }
+
+    if (-not $opened) {
+        Write-Host "Could not open a browser automatically. Open this URL in a browser to continue:" -ForegroundColor Yellow
+        Write-Host $Url
+        if ($RedirectPort) {
+            Write-Host "If the browser runs on another machine, forward the sign-in redirect first: ssh -L $($RedirectPort):localhost:$($RedirectPort) <this machine>" -ForegroundColor Yellow
+        }
+    }
+}
+
 function Get-AppRegBrowserAccessToken {
     param(
         [string]$Tenant, [guid]$AuthenticationClientId,
@@ -53,7 +98,7 @@ function Get-AppRegBrowserAccessToken {
             Write-Host "Signing in to tenant: $Tenant. Complete authorization in your browser."
         }
         # A visible browser is intentional: this is the user's sign-in window.
-        Start-Process -FilePath "$authority/authorize?$query" -ErrorAction Stop
+        Open-WorkIQBrowser -Url "$authority/authorize?$query" -RedirectPort $port
         $deadline = [DateTime]::UtcNow.AddMinutes(5)
         $code = $null
         while ([DateTime]::UtcNow -lt $deadline) {

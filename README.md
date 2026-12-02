@@ -45,6 +45,8 @@ The pack has one installer and one cleanup script. Both handle Microsoft 365 and
 - Email threads, delivered to each recipient's Inbox and the sender's Sent Items, including shared mailboxes such as a procurement desk or accounts payable
 - Dynamics 365 Sales, Customer Service, and Finance and Operations data plus a custom Power App with persistence storage on Microsoft Dataverse
 
+The scripts run on Windows, macOS, and Linux with PowerShell 7.4 or later. On macOS and Linux, `./setup.sh` checks for PowerShell, offers to install it, and runs the installer (`./setup.sh cleanup` runs the cleanup).
+
 Read the [user manual](./USER-MANUAL.md) for detailed instructions on running the scripts and configuring their input parameters and settings.
 
 ## Labs
